@@ -17,5 +17,8 @@ enum GoogleAuthFailure {
 
 class GoogleAuthException implements Exception {
   final GoogleAuthFailure failure;
-  const GoogleAuthException(this.failure);
+
+  /// Short, secret-free label of the check that failed (never a code/state).
+  final String? reason;
+  const GoogleAuthException(this.failure, [this.reason]);
 }

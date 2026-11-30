@@ -229,6 +229,33 @@ void main() {
     });
   }
 
+  test('rejected callback names the failed check without leaking values', () {
+    String? reason(String callback) {
+      try {
+        validatedGoogleCode(callback, 'expected');
+      } on GoogleAuthException catch (e) {
+        return e.reason;
+      }
+      return null;
+    }
+
+    expect(reason('$mobileAppScheme://auth/callback?code=secret&state=wrong'),
+        'state-unknown');
+    expect(reason('$mobileAppScheme://auth/callback?code=secret'),
+        'state-missing');
+    expect(reason('$mobileAppScheme://other/callback?code=secret&state=expected'),
+        'host:other');
+    expect(reason('$mobileAppScheme://auth/callback?state=expected'),
+        'code-missing');
+    for (final r in [
+      reason('$mobileAppScheme://auth/callback?code=secret&state=wrong'),
+      reason('$mobileAppScheme://other/callback?code=secret&state=expected'),
+    ]) {
+      expect(r, isNot(contains('secret')));
+      expect(r, isNot(contains('wrong')));
+    }
+  });
+
   test('verified cancellation differs from provider failure', () {
     expect(
       () => validatedGoogleCode(

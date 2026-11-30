@@ -202,9 +202,29 @@ class AuthInterceptor extends QueuedInterceptor {
   }
 }
 
+/// Counts lessons finished in this app session (any subject). Learn listens
+/// to it to offer guests "save your progress" right after a lesson.
+final lessonCompletionsProvider = StateProvider<int>((ref) => 0);
+final _lessonCompletePath = RegExp(
+  r'/(attempts/[^/]+|skills/lessons/\d+)/complete$',
+);
+
 final dioProvider = Provider<Dio>((ref) {
   final dio = Dio(apiOptions());
   dio.interceptors.add(MobileApiInterceptor());
+  dio.interceptors.add(
+    InterceptorsWrapper(
+      onResponse: (response, handler) {
+        final request = response.requestOptions;
+        if (request.method == 'POST' &&
+            (response.statusCode ?? 0) < 300 &&
+            _lessonCompletePath.hasMatch(request.uri.path)) {
+          ref.read(lessonCompletionsProvider.notifier).state++;
+        }
+        handler.next(response);
+      },
+    ),
+  );
   final interceptor = AuthInterceptor(ref.watch(secureTokenStorageProvider));
   dio.interceptors.add(interceptor);
   ref.onDispose(interceptor.dispose);

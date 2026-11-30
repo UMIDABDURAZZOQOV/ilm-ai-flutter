@@ -39,10 +39,11 @@ String extractError(Object err, {String language = 'en'}) {
           'Google sign-in is not configured on the server. Contact the administrator.',
         );
       case GoogleAuthFailure.invalidCallback:
+        final why = err.reason == null ? '' : ' (${err.reason})';
         return text(
-          'Google qaytish havolasi tasdiqlanmadi. Kirishni qaytadan boshlang.',
-          'Не удалось проверить ответ Google. Начните вход заново.',
-          'The Google callback could not be verified. Start sign-in again.',
+          'Google qaytish havolasi tasdiqlanmadi. Kirishni qaytadan boshlang.$why',
+          'Не удалось проверить ответ Google. Начните вход заново.$why',
+          'The Google callback could not be verified. Start sign-in again.$why',
         );
       case GoogleAuthFailure.providerFailed:
         return text(

@@ -15,6 +15,8 @@ import '../../../core/widgets/premium_card.dart';
 import '../../auth/application/auth_controller.dart';
 import 'privacy_policy_button.dart';
 import 'account_deletion_button.dart';
+import '../../auth/application/guest_auth.dart';
+import '../../auth/presentation/save_progress.dart';
 import '../../skills/presentation/skill_profile_screen.dart';
 import '../../skills/presentation/skill_ui.dart';
 
@@ -308,6 +310,10 @@ class SettingsScreen extends ConsumerWidget {
                   .fadeIn(delay: 150.ms, duration: 280.ms)
                   .slideY(begin: 0.06, end: 0, curve: Curves.easeOutCubic),
               const SizedBox(height: 24),
+              if (ref.watch(isGuestSessionProvider)) ...[
+                const SaveProgressCard(compact: true),
+                const SizedBox(height: 16),
+              ],
               const PrivacyPolicyButton(),
               const AccountDeletionButton(),
               const SizedBox(height: 12),

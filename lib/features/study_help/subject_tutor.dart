@@ -8,6 +8,8 @@ import '../../core/network/dio_client.dart';
 import '../../core/widgets/animated_ilmo.dart';
 import '../../core/widgets/mascot_image.dart';
 import '../auth/application/auth_controller.dart';
+import '../auth/application/guest_auth.dart';
+import '../auth/presentation/save_progress.dart';
 import '../physics/data/physics_repository.dart';
 import 'ai_answer_report.dart';
 
@@ -324,6 +326,20 @@ class _SubjectTutorScreenState extends ConsumerState<SubjectTutorScreen> {
               'Suhbat uchun akkauntingizga kiring.',
               'Войдите в аккаунт, чтобы начать чат.',
               'Sign in to start a conversation.',
+            ),
+          ),
+        ),
+      );
+    }
+    if (ref.watch(isGuestSessionProvider)) {
+      // Guests learn freely; the AI tutor chat needs a Google account.
+      return Scaffold(
+        appBar: AppBar(),
+        body: const SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.all(20),
+              child: SaveProgressCard(forAi: true),
             ),
           ),
         ),

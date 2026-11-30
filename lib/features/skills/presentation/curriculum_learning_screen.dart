@@ -19,6 +19,9 @@ import 'mascot.dart';
 import 'skill_path_screen.dart';
 import 'skill_ui.dart';
 import '../../study_help/subject_tutor.dart';
+import '../../auth/application/guest_auth.dart';
+import '../../auth/presentation/save_progress.dart';
+import '../../../core/network/dio_client.dart';
 
 final curriculumGradesProvider =
     FutureProvider.family<List<CurriculumGrade>, String>(
@@ -102,6 +105,25 @@ class _CurriculumLearningScreenState
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<int>(lessonCompletionsProvider, (previous, next) {
+      if (next < 1 || !ref.read(isGuestSessionProvider)) return;
+      if (ref.read(guestSavePromptShownProvider)) return;
+      ref.read(guestSavePromptShownProvider.notifier).state = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        showModalBottomSheet<void>(
+          context: context,
+          isScrollControlled: true,
+          showDragHandle: true,
+          builder: (_) => const SafeArea(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: SaveProgressCard(),
+            ),
+          ),
+        );
+      });
+    });
     final lang = ref.watch(languageProvider);
     final colors = Theme.of(context).extension<AppColors>()!.colors;
     String tr(String uz, String ru, String en) => str3(lang, uz, ru, en);

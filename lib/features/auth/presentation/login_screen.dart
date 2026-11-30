@@ -25,6 +25,7 @@ import '../../../core/widgets/ilmo_brand_mark.dart';
 import '../../../core/widgets/premium_button.dart';
 import '../../../core/widgets/google_logo.dart';
 import '../application/google_auth.dart';
+import '../application/guest_auth.dart';
 
 /// One Google entry for new and returning learners. The backend verifies the
 /// Google identity before issuing an app session; an email address alone never
@@ -147,6 +148,33 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       }
     } finally {
       if (mounted) setState(() => _googleLoading = false);
+    }
+  }
+
+  bool _guestLoading = false;
+  bool _guestHidden = false;
+
+  Future<void> _handleGuest() async {
+    if (_googleBusy || _guestLoading) return;
+    setState(() {
+      _guestLoading = true;
+      _error = null;
+    });
+    try {
+      final needsSetup = await startAsGuest(ref);
+      if (mounted) {
+        context.go(needsSetup ? '/setup' : (subjectsOnly ? '/learn' : '/home'));
+      }
+    } on GuestModeUnavailable {
+      // Server has guest mode off: keep Google as the only way in.
+      if (mounted) setState(() => _guestHidden = true);
+    } catch (e) {
+      if (mounted) {
+        final language = ref.read(languageProvider);
+        setState(() => _error = _getAuthErrorMessage(e, language));
+      }
+    } finally {
+      if (mounted) setState(() => _guestLoading = false);
     }
   }
 
@@ -292,6 +320,39 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ],
                           ),
                         ),
+                        if (!integratedBeta && !ilmKeyQa && !_guestHidden) ...[
+                          const SizedBox(height: 14),
+                          TextButton(
+                            key: const ValueKey('login_guest'),
+                            onPressed: _googleBusy || _guestLoading
+                                ? null
+                                : _handleGuest,
+                            style: TextButton.styleFrom(
+                              minimumSize: const Size.fromHeight(52),
+                              foregroundColor: colors.textSecondary,
+                            ),
+                            child: _guestLoading
+                                ? SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2.5,
+                                      color: colors.primary,
+                                    ),
+                                  )
+                                : Text(
+                                    tr(
+                                      'Kirmasdan boshlash',
+                                      'Начать без входа',
+                                      'Start without signing in',
+                                    ),
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                          ),
+                        ],
                       ],
                       if (integratedBeta && !ilmKeyQa) const BetaLogin(),
                       if (ilmKeyQa)
