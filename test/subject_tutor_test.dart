@@ -380,4 +380,51 @@ void main() {
     expect(tester.binding.hasScheduledFrame, isFalse);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('signing in on the chat screen continues for the new account', (
+    tester,
+  ) async {
+    final account = StateProvider<int?>((ref) => 42);
+    final fake = TutorFake();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          currentUserIdProvider.overrideWith((ref) => ref.watch(account)),
+          subjectTutorRepositoryProvider.overrideWithValue(fake),
+        ],
+        child: const MaterialApp(
+          home: SubjectTutorScreen(subject: 'kimyo', grade: 7),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('tutor_input')),
+      'Kimyo nima?',
+    );
+    await tester.pump();
+    await tester.tap(find.byTooltip('Yuborish'));
+    await tester.pump();
+    final asked = fake.token!;
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(SubjectTutorScreen)),
+    );
+    container.read(account.notifier).state = 43;
+    await tester.pump();
+    // The old account's request is cancelled and its turns are gone, but the
+    // screen is a working chat for the new account, not a dead end.
+    expect(asked.isCancelled, isTrue);
+    expect(find.text('Kimyo nima?'), findsNothing);
+    expect(find.text('Suhbat uchun akkauntingizga kiring.'), findsNothing);
+    expect(find.byTooltip('Yuborish'), findsOneWidget);
+    fake.result.complete({
+      'status': 'answered',
+      'paragraphs': [
+        {'text': 'Eski javob'},
+      ],
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('Eski javob'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }

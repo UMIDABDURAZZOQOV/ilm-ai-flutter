@@ -167,11 +167,11 @@ class SubjectTutorScreen extends ConsumerStatefulWidget {
 class _SubjectTutorScreenState extends ConsumerState<SubjectTutorScreen> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
-  final _cancel = CancelToken();
+  var _cancel = CancelToken();
   late final _conversation = PhysicsRepository.requestId();
   final List<({bool user, String text, ReportableAiAnswer? report})> _turns =
       [];
-  late final int? _owner;
+  int? _owner;
   String? _pending, _request, _error;
   bool _busy = false;
   String tr(String uz, String ru, String en) => widget.language == 'ru'
@@ -240,6 +240,8 @@ class _SubjectTutorScreenState extends ConsumerState<SubjectTutorScreen> {
     }
     final message = retry ? _pending ?? '' : _input.text.trim();
     if (message.isEmpty || message.length > 1500) return;
+    // A reply belongs to the account that asked; see the owner listener.
+    final owner = _owner, cancel = _cancel;
     setState(() {
       _busy = true;
       _error = null;
@@ -260,11 +262,15 @@ class _SubjectTutorScreenState extends ConsumerState<SubjectTutorScreen> {
             conversation: _conversation,
             request: _request!,
             message: message,
-            cancel: _cancel,
+            cancel: cancel,
             lessonKey: widget.lessonKey,
             questionContext: widget.questionContext,
           );
-      if (!mounted || ref.read(currentUserIdProvider) != _owner) return;
+      if (!mounted ||
+          _owner != owner ||
+          ref.read(currentUserIdProvider) != owner) {
+        return;
+      }
       setState(() {
         if (reply['status'] == 'unavailable') {
           _error = statusText('unavailable');
@@ -286,8 +292,9 @@ class _SubjectTutorScreenState extends ConsumerState<SubjectTutorScreen> {
       });
     } catch (_) {
       if (mounted &&
-          !_cancel.isCancelled &&
-          ref.read(currentUserIdProvider) == _owner) {
+          !cancel.isCancelled &&
+          _owner == owner &&
+          ref.read(currentUserIdProvider) == owner) {
         setState(() => _error = statusText('unavailable'));
       }
     } finally {
@@ -302,7 +309,11 @@ class _SubjectTutorScreenState extends ConsumerState<SubjectTutorScreen> {
   Widget build(BuildContext context) {
     ref.listen(currentUserIdProvider, (_, next) {
       if (next != _owner) {
+        // A conversation belongs to one account. When the account changes
+        // (for example a guest signs in with Google from this screen), the old
+        // turns are dropped and the chat continues for the signed-in account.
         _cancel.cancel();
+        _cancel = CancelToken();
         if (ModalRoute.of(context) is PopupRoute) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (mounted && ModalRoute.of(context)?.isCurrent == true) {
@@ -314,6 +325,7 @@ class _SubjectTutorScreenState extends ConsumerState<SubjectTutorScreen> {
           _turns.clear();
           _pending = null;
           _error = null;
+          _owner = next;
         });
       }
     });
@@ -743,7 +755,6 @@ class _ThinkingLineState extends State<_ThinkingLine> {
     child: Text(_slow ? widget.slow : widget.first),
   );
 }
-
 
 /// Any Gemini model the server names. A busy model may be answered by another
 /// Gemini model; the provider and every grounding check stay unchanged.
