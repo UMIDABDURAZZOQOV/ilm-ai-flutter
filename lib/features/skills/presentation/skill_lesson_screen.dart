@@ -699,6 +699,10 @@ class _SkillLessonScreenState extends ConsumerState<SkillLessonScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        if (_theoryIndex == 0) ...[
+                          TextbookBasisNote(language: language),
+                          const SizedBox(height: 12),
+                        ],
                         if (_theoryIndex == 0 && _uzbekContent(language)) ...[
                           ContentLanguageBadge(language: language),
                           const SizedBox(height: 16),

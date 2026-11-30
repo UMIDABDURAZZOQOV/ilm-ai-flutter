@@ -71,6 +71,53 @@ class ContentLanguageBadge extends StatelessWidget {
   }
 }
 
+/// Shown on a lesson's first card: every lesson is built from the school
+/// textbooks, which is what parents and teachers want to know first.
+class TextbookBasisNote extends StatelessWidget {
+  final String language;
+  const TextbookBasisNote({super.key, required this.language});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<AppColors>()!.colors;
+    return Align(
+      alignment: Alignment.center,
+      child: Container(
+        key: const ValueKey('textbook_basis_note'),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: colors.primaryLight,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.menu_book_rounded, size: 16, color: colors.text),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                str3(
+                  language,
+                  'Maktab darsliklari asosida tuzilgan',
+                  'Составлено по школьным учебникам',
+                  'Based on the school textbooks',
+                ),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.4,
+                  fontWeight: FontWeight.w600,
+                  color: colors.text,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 Color skillColor(String? hex, [Color fallback = const Color(0xFF2A1F6B)]) {
   if (hex == null || hex.isEmpty) return fallback;
   final cleaned = hex.replaceFirst('#', '');

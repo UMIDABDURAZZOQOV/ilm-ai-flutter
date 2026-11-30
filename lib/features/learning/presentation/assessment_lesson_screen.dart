@@ -640,6 +640,10 @@ class _AssessmentSessionState extends ConsumerState<_AssessmentSession>
         const SizedBox(height: 12),
         DuoProgressBar(value: (_teachingIndex + 1) / items.length),
         const SizedBox(height: 16),
+        if (_teachingIndex == 0) ...[
+          TextbookBasisNote(language: _language),
+          const SizedBox(height: 12),
+        ],
         AnimatedIlmo(
           pose: MascotPose.explaining,
           size: 132,
