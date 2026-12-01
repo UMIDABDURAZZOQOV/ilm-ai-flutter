@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ilm_ai_flutter/core/widgets/ilmo_motion.dart';
 import 'package:ilm_ai_flutter/core/widgets/ilmo_rig.dart';
 
-/// Review tool, not a check: with ILMO_FRAMES=<dir> it writes every frame of
+/// Review tool, not a check: with `ILMO_FRAMES=<dir>` it writes every frame of
 /// every Ilmo reaction as PNGs (30 fps) for a preview video. Skipped otherwise.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
