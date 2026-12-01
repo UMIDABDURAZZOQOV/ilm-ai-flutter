@@ -150,6 +150,29 @@ const figures = <Map<String, dynamic>>[
   },
 ];
 
+final cubeFigures = <Map<String, dynamic>>[
+  {
+    'kind': 'cubes',
+    'cubes': [
+      [0, 0, 0],
+      [1, 0, 0],
+      [2, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1],
+    ],
+    'caption': '5 ta birlik kubdan tuzilgan jism',
+  },
+  {
+    'kind': 'cubes',
+    'cubes': [
+      for (var x = 0; x < 3; x++)
+        for (var y = 0; y < 2; y++)
+          for (var z = 0; z < 2; z++) [x, y, z],
+    ],
+    'caption': r'Kuboid: $3 \times 2 \times 2 = 12$ ta kub',
+  },
+];
+
 const texts = [
   r'Kasrlarni qo‘shamiz: $\frac{1}{4} + \frac{2}{4} = \frac{3}{4}$, ya’ni to‘rtdan uch.',
   r'Aralash son: $2\frac{1}{3} = \frac{7}{3}$ va $\sqrt{16} = 4$.',
@@ -224,7 +247,7 @@ void main() {
           Column(
             children: [
               for (final t in texts) MathText(t),
-              for (final f in figures)
+              for (final f in [...figures, ...cubeFigures])
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: MathFigure(f),
@@ -237,7 +260,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.byType(Math), findsWidgets);
-      expect(find.byType(MathFigure), findsNWidgets(figures.length));
+      expect(
+        find.byType(MathFigure),
+        findsNWidgets(figures.length + cubeFigures.length),
+      );
     });
   }
 
@@ -276,7 +302,7 @@ void main() {
       ('dark', darkColors),
     ]) {
       final key = GlobalKey();
-      tester.view.physicalSize = const Size(1080, 7800);
+      tester.view.physicalSize = const Size(1080, 9400);
       tester.view.devicePixelRatio = 2.7;
       await tester.pumpWidget(
         MaterialApp(
@@ -301,7 +327,7 @@ void main() {
                           style: const TextStyle(fontSize: 16),
                         ),
                       ),
-                    for (final f in figures)
+                    for (final f in [...figures, ...cubeFigures])
                       Padding(
                         padding: const EdgeInsets.only(top: 10),
                         child: MathFigure(f),

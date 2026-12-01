@@ -8,8 +8,8 @@ import 'math_text.dart';
 /// Draws a Matematika lesson figure from its JSON spec.
 ///
 /// Figures are data, never images: the lesson files describe a number line,
-/// fraction model, place-value chart, table, bar chart, function graph or
-/// geometry drawing, and the app paints it in the current theme. The same
+/// fraction model, place-value chart, table, bar chart, function graph,
+/// geometry drawing or a solid built from unit cubes, and the app paints it in the current theme. The same
 /// specs are produced by Ilmo's AI explanations, so the tutor can draw too.
 /// Unknown kinds render nothing rather than failing the lesson.
 class MathFigure extends StatelessWidget {
@@ -26,6 +26,7 @@ class MathFigure extends StatelessWidget {
     'bar_chart',
     'graph',
     'geometry',
+    'cubes',
   };
 
   @override
@@ -42,6 +43,7 @@ class MathFigure extends StatelessWidget {
       'bar_chart' => _canvas(_BarChartPainter(spec, colors), maxHeight),
       'graph' => _canvas(_GraphPainter(spec, colors), maxHeight),
       'geometry' => _canvas(_GeometryPainter(spec, colors), maxHeight),
+      'cubes' => _canvas(_CubesPainter(spec, colors), math.min(maxHeight, 220)),
       'place_value' => _PlaceValue(spec: spec, colors: colors),
       'table' => _MathTable(spec: spec, colors: colors),
       _ => const SizedBox.shrink(),
@@ -695,6 +697,108 @@ class _GeometryPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_GeometryPainter old) =>
+      old.spec != spec || old.colors != colors;
+}
+
+/// Unit cubes at integer cells [x, y, z] (z is up), in isometric view.
+/// The viewer looks from the front-right, so each cube shows its top,
+/// right (+x) and front (+y) faces in three shades of the brand colour.
+class _CubesPainter extends CustomPainter {
+  _CubesPainter(this.spec, this.colors);
+  final Map<String, dynamic> spec;
+  final ThemeColors colors;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cells = <(int, int, int)>[
+      for (final c in spec['cubes'] as List? ?? const [])
+        if (c is List && c.length == 3)
+          (_num(c[0]).round(), _num(c[1]).round(), _num(c[2]).round()),
+    ];
+    if (cells.isEmpty) return;
+    final occupied = cells.toSet();
+    const cos30 = 0.8660254, sin30 = 0.5;
+    Offset project(num x, num y, num z) =>
+        Offset((x - y) * cos30, (x + y) * sin30 - z.toDouble());
+    // Fit the whole solid in the canvas.
+    var minX = double.infinity, maxX = -double.infinity;
+    var minY = double.infinity, maxY = -double.infinity;
+    for (final (x, y, z) in cells) {
+      for (final dx in [0, 1]) {
+        for (final dy in [0, 1]) {
+          for (final dz in [0, 1]) {
+            final p = project(x + dx, y + dy, z + dz);
+            minX = math.min(minX, p.dx);
+            maxX = math.max(maxX, p.dx);
+            minY = math.min(minY, p.dy);
+            maxY = math.max(maxY, p.dy);
+          }
+        }
+      }
+    }
+    const pad = 10.0;
+    final scale = math.min(
+      (size.width - 2 * pad) / (maxX - minX),
+      math.min((size.height - 2 * pad) / (maxY - minY), 46.0),
+    );
+    final ox = (size.width - (maxX - minX) * scale) / 2 - minX * scale;
+    final oy = (size.height - (maxY - minY) * scale) / 2 - minY * scale;
+    Offset at(num x, num y, num z) {
+      final p = project(x, y, z);
+      return Offset(ox + p.dx * scale, oy + p.dy * scale);
+    }
+
+    final base = colors.primary;
+    final top = Paint()..color = Color.lerp(base, Colors.white, 0.55)!;
+    final right = Paint()..color = Color.lerp(base, Colors.white, 0.2)!;
+    final front = Paint()..color = base;
+    final edge = Paint()
+      ..color = colors.text.withValues(alpha: 0.85)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..strokeJoin = StrokeJoin.round;
+    void face(List<Offset> corners, Paint fill) {
+      final path = Path()..addPolygon(corners, true);
+      canvas.drawPath(path, fill);
+      canvas.drawPath(path, edge);
+    }
+
+    // Back to front: farther cells (small x + y) and lower layers first.
+    final ordered = cells.toList()
+      ..sort((a, b) {
+        final depth = (a.$1 + a.$2 + a.$3).compareTo(b.$1 + b.$2 + b.$3);
+        return depth != 0 ? depth : a.$3.compareTo(b.$3);
+      });
+    for (final (x, y, z) in ordered) {
+      if (!occupied.contains((x, y + 1, z))) {
+        face([
+          at(x, y + 1, z),
+          at(x + 1, y + 1, z),
+          at(x + 1, y + 1, z + 1),
+          at(x, y + 1, z + 1),
+        ], front);
+      }
+      if (!occupied.contains((x + 1, y, z))) {
+        face([
+          at(x + 1, y, z),
+          at(x + 1, y + 1, z),
+          at(x + 1, y + 1, z + 1),
+          at(x + 1, y, z + 1),
+        ], right);
+      }
+      if (!occupied.contains((x, y, z + 1))) {
+        face([
+          at(x, y, z + 1),
+          at(x + 1, y, z + 1),
+          at(x + 1, y + 1, z + 1),
+          at(x, y + 1, z + 1),
+        ], top);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CubesPainter old) =>
       old.spec != spec || old.colors != colors;
 }
 
