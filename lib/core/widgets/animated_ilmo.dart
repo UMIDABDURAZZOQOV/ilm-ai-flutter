@@ -26,7 +26,7 @@ class AnimatedIlmo extends StatefulWidget {
     this.activity,
     this.motionEnabled = true,
     this.reactionDuration,
-  }) : size = IlmoSizes.hero * 1.4;
+  }) : size = IlmoSizes.hero * 1.8;
   final MascotPose pose;
   final IlmoActivity? activity;
   final double size;
