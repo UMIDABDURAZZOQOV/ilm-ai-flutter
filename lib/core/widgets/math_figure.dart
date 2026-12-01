@@ -937,8 +937,9 @@ class MathExpression {
         }
         if (stack.isEmpty) throw const FormatException('unbalanced');
         stack.removeLast();
-        if (stack.isNotEmpty && _functions.contains(stack.last))
+        if (stack.isNotEmpty && _functions.contains(stack.last)) {
           out.add(stack.removeLast());
+        }
       } else {
         final op = t as String;
         if (op == 'neg' || op == 'pos') {
