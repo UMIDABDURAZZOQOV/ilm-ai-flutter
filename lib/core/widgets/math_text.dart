@@ -173,13 +173,17 @@ class MathText extends StatelessWidget {
           ),
         );
       } else {
-        line.add(
-          WidgetSpan(
-            alignment: PlaceholderAlignment.middle,
-            baseline: TextBaseline.alphabetic,
-            child: _formula(segment.value, base, MathStyle.text),
-          ),
-        );
+        // A long inline formula is split at its relations and operators
+        // (=, +, −, ×) so it wraps onto the next line instead of overflowing.
+        for (final part in _inlineParts(segment.value, base)) {
+          line.add(
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              baseline: TextBaseline.alphabetic,
+              child: part,
+            ),
+          );
+        }
       }
     }
     endLine();
@@ -193,7 +197,25 @@ class MathText extends StatelessWidget {
     );
   }
 
-  Widget _formula(String tex, TextStyle base, MathStyle mathStyle) {
+  /// Plain formulas (as Ilmo AI writes them, without backslashes) read like
+  /// the textbook: 3/4 becomes a stacked fraction and * a dot.
+  static String plainToTex(String tex) {
+    if (tex.contains(r'\')) return tex;
+    return tex
+        .replaceAllMapped(
+          RegExp(r'(?<![\w.,])(\d+)\s*/\s*(\d+)(?![\w.,])'),
+          (m) =>
+              r'\frac{'
+              '${m[1]}'
+              '}{'
+              '${m[2]}'
+              '}',
+        )
+        .replaceAll('*', r' \cdot ');
+  }
+
+  Math _formula(String tex, TextStyle base, MathStyle mathStyle) {
+    tex = plainToTex(tex);
     return Math.tex(
       tex,
       mathStyle: mathStyle,
@@ -204,4 +226,22 @@ class MathText extends StatelessWidget {
       ),
     );
   }
+
+  /// The formula as line-breakable pieces; one piece when it cannot split.
+  List<Widget> _inlineParts(String tex, TextStyle base) {
+    final math = _formula(tex, base, MathStyle.text);
+    if (math.parseError != null) return [math];
+    try {
+      final parts = math.texBreak().parts;
+      return parts.isEmpty ? [math] : parts;
+    } catch (_) {
+      return [math];
+    }
+  }
 }
+
+/// AI and reviewed texts stay selectable; only text with formulas switches to
+/// [MathText] (formula widgets cannot be part of a text selection).
+Widget mathOrSelectable(String text, {TextStyle? style}) => text.contains(r'$')
+    ? MathText(text, style: style)
+    : SelectableText(text, style: style);

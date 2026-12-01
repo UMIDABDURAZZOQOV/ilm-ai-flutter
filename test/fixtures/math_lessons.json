@@ -1,0 +1,1835 @@
+{
+ "math-5-p1-01-r1": {
+  "attempt": {
+   "assessment_version": 2,
+   "attempt_id": "m1:900777:fixture-math-5-p1-01-r1",
+   "lesson_key": "math-5-p1-01-r1",
+   "expires_at": "2030-01-01T00:00:00Z",
+   "title": "1 milliongacha bo‘lgan sonlar",
+   "content": {
+    "cards": [
+     {
+      "title": "Eslang: raqam va uning xonasi",
+      "body": "Sondagi har bir raqam o‘z xonasida turadi va xonasiga qarab qiymatga ega bo‘ladi. Masalan, 53 462 sonida 5 raqami o‘n minglar xonasida, uning qiymati 50 000 ga teng.",
+      "source_refs": [
+       {
+        "book_id": "math-uz-g5-p1",
+        "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+        "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+        "pdf_pages": [
+         6
+        ],
+        "page_text_sha256": [
+         "1be6e9f951975424453a610c5745a1eb5b4c55a7fb9cfd6fac016f3062dbaa11"
+        ],
+        "verification": "pdf_text_quote_checked",
+        "chapter_id": "math-5-p1-ch01",
+        "printed_pages": []
+       }
+      ],
+      "figure": {
+       "kind": "place_value",
+       "columns": [
+        "O‘n minglar",
+        "Minglar",
+        "Yuzlar",
+        "O‘nlar",
+        "Birlar"
+       ],
+       "digits": [
+        5,
+        3,
+        4,
+        6,
+        2
+       ],
+       "caption": "53 462 sonining xonalari"
+      }
+     },
+     {
+      "title": "Bir million",
+      "body": "Yuz minglab sanaymiz: bitta yuz ming, ikkita yuz ming, …, o‘nta yuz ming. O‘nta yuz ming — bu bir million: 10 ta yuz ming = 1000 ta ming = 1 million = 1 000 000.",
+      "source_refs": [
+       {
+        "book_id": "math-uz-g5-p1",
+        "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+        "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+        "pdf_pages": [
+         8
+        ],
+        "page_text_sha256": [
+         "0994118d76e78e897b4ca782e4427913c06820274ba4339124435aef3456a32d"
+        ],
+        "verification": "pdf_text_quote_checked",
+        "chapter_id": "math-5-p1-ch01",
+        "printed_pages": []
+       }
+      ],
+      "figure": {
+       "kind": "number_line",
+       "min": 0,
+       "max": 1000000,
+       "step": 100000,
+       "marks": [
+        {
+         "value": 100000,
+         "label": "100 000"
+        },
+        {
+         "value": 500000,
+         "label": "500 000"
+        },
+        {
+         "value": 1000000,
+         "label": "1 000 000"
+        }
+       ],
+       "caption": "Yuz minglab sanaymiz: 10 ta yuz ming — 1 million"
+      }
+     },
+     {
+      "title": "Yuz minglar xonasi",
+      "body": "Olti xonali sonda eng chapdagi raqam yuz minglar xonasida turadi. 325 146 sonida 3 raqami 3 ta yuz mingni, ya’ni 300 000 ni ifodalaydi.",
+      "source_refs": [
+       {
+        "book_id": "math-uz-g5-p1",
+        "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+        "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+        "pdf_pages": [
+         9
+        ],
+        "page_text_sha256": [
+         "fd4465838773bfeb61ad12e7278ad7b9d9ef522ebeabe44d5f12ab1d7089741c"
+        ],
+        "verification": "pdf_text_quote_checked",
+        "chapter_id": "math-5-p1-ch01",
+        "printed_pages": []
+       }
+      ],
+      "figure": {
+       "kind": "place_value",
+       "columns": [
+        "Yuz minglar",
+        "O‘n minglar",
+        "Minglar",
+        "Yuzlar",
+        "O‘nlar",
+        "Birlar"
+       ],
+       "digits": [
+        3,
+        2,
+        5,
+        1,
+        4,
+        6
+       ],
+       "caption": "325 146 sonining xonalari"
+      }
+     },
+     {
+      "title": "Sonni xonalarga yoyish",
+      "body": "Sonni xona qo‘shiluvchilari yig‘indisi ko‘rinishida yozish mumkin: $325\\,146 = 300\\,000 + 20\\,000 + 5000 + 100 + 40 + 6$. Sonni taqriban ham aytish mumkin: 325 146 taqriban 325 000 ga teng.",
+      "source_refs": [
+       {
+        "book_id": "math-uz-g5-p1",
+        "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+        "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+        "pdf_pages": [
+         9
+        ],
+        "page_text_sha256": [
+         "fd4465838773bfeb61ad12e7278ad7b9d9ef522ebeabe44d5f12ab1d7089741c"
+        ],
+        "verification": "pdf_text_quote_checked",
+        "chapter_id": "math-5-p1-ch01",
+        "printed_pages": []
+       }
+      ]
+     }
+    ],
+    "examples": [
+     {
+      "title": "704 835 ni yoyamiz va o‘qiymiz",
+      "body": "704 835 sonini xona qo‘shiluvchilariga yoying va so‘zlar bilan yozing.",
+      "steps": [
+       {
+        "body": "Har bir raqamning qiymatini yozamiz: $700\\,000 + 4000 + 800 + 30 + 5 = 704\\,835$."
+       },
+       {
+        "body": "Buni ko‘paytmalar bilan ham yozish mumkin: $(7 \\times 100\\,000) + (4 \\times 1000) + (8 \\times 100) + (3 \\times 10) + (5 \\times 1)$."
+       },
+       {
+        "body": "Sonni ikki qismga bo‘lib o‘qiymiz: 704 ming va 835."
+       },
+       {
+        "body": "Javob: yetti yuz to‘rt ming sakkiz yuz o‘ttiz besh"
+       }
+      ],
+      "source_refs": [
+       {
+        "book_id": "math-uz-g5-p1",
+        "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+        "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+        "pdf_pages": [
+         10
+        ],
+        "page_text_sha256": [
+         "c01a32ab845289dae743879046c624b9eb258b9a03271522a13644b143a844c7"
+        ],
+        "verification": "pdf_text_quote_checked",
+        "chapter_id": "math-5-p1-ch01",
+        "printed_pages": []
+       }
+      ]
+     },
+     {
+      "title": "So‘zdan raqamga",
+      "body": "«Ikki yuz olti ming» sonini raqamlar bilan yozing.",
+      "steps": [
+       {
+        "body": "Ikki yuz olti ming — bu 206 ta ming."
+       },
+       {
+        "body": "Minglardan keyingi yuzlar, o‘nlar va birlar xonalarida hech narsa yo‘q, ularga 0 yozamiz."
+       },
+       {
+        "body": "Javob: 206 000"
+       }
+      ],
+      "source_refs": [
+       {
+        "book_id": "math-uz-g5-p1",
+        "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+        "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+        "pdf_pages": [
+         11
+        ],
+        "page_text_sha256": [
+         "beb804f32709cf98f3def152e84877469558d9d1a5807a1a24e4e0637904b849"
+        ],
+        "verification": "pdf_text_quote_checked",
+        "chapter_id": "math-5-p1-ch01",
+        "printed_pages": []
+       }
+      ]
+     }
+    ],
+    "formulas": [],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ],
+      "page_text_sha256": [
+       "1be6e9f951975424453a610c5745a1eb5b4c55a7fb9cfd6fac016f3062dbaa11",
+       "58c6ff057458e6c0a4da70ae0e9dcd66f8263c5a8542beef9fe6dfaca2442c3f",
+       "0994118d76e78e897b4ca782e4427913c06820274ba4339124435aef3456a32d",
+       "fd4465838773bfeb61ad12e7278ad7b9d9ef522ebeabe44d5f12ab1d7089741c",
+       "c01a32ab845289dae743879046c624b9eb258b9a03271522a13644b143a844c7",
+       "beb804f32709cf98f3def152e84877469558d9d1a5807a1a24e4e0637904b849"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch01",
+      "printed_pages": []
+     }
+    ],
+    "xp_reward": 20,
+    "chapter": {
+     "id": "math-5-p1-ch01",
+     "title": "Natural sonlar"
+    },
+    "book": {
+     "title": "Matematika 5-sinf, 1-qism (AHA! Matematika)",
+     "part": 1
+    }
+   },
+   "questions": [
+    {
+     "key": "math-5-p1-01-r1:q1",
+     "response_kind": "concept_selection",
+     "phase": "guided",
+     "prompt": "Bir millionda nechta yuz ming bor?",
+     "options": [
+      {
+       "id": "o1",
+       "label": "10 ta"
+      },
+      {
+       "id": "o2",
+       "label": "100 ta"
+      },
+      {
+       "id": "o3",
+       "label": "1000 ta"
+      }
+     ],
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        8
+       ],
+       "page_text_sha256": [
+        "0994118d76e78e897b4ca782e4427913c06820274ba4339124435aef3456a32d"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch01",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-01-r1:q2",
+     "response_kind": "math_value",
+     "phase": "guided",
+     "prompt": "Bir millionda nechta ming bor?",
+     "answer_format": "number",
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        8
+       ],
+       "page_text_sha256": [
+        "0994118d76e78e897b4ca782e4427913c06820274ba4339124435aef3456a32d"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch01",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-01-r1:q3",
+     "response_kind": "concept_selection",
+     "phase": "guided",
+     "prompt": "325 146 sonida 3 raqami qanday qiymatni ifodalaydi?",
+     "figure": {
+      "kind": "place_value",
+      "columns": [
+       "Yuz minglar",
+       "O‘n minglar",
+       "Minglar",
+       "Yuzlar",
+       "O‘nlar",
+       "Birlar"
+      ],
+      "digits": [
+       3,
+       2,
+       5,
+       1,
+       4,
+       6
+      ],
+      "caption": "325 146 sonining xonalari"
+     },
+     "options": [
+      {
+       "id": "o1",
+       "label": "3000"
+      },
+      {
+       "id": "o2",
+       "label": "30 000"
+      },
+      {
+       "id": "o3",
+       "label": "300 000"
+      },
+      {
+       "id": "o4",
+       "label": "300"
+      }
+     ],
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        9
+       ],
+       "page_text_sha256": [
+        "fd4465838773bfeb61ad12e7278ad7b9d9ef522ebeabe44d5f12ab1d7089741c"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch01",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-01-r1:q4",
+     "response_kind": "math_value",
+     "phase": "independent",
+     "prompt": "Raqamlar bilan yozing: yetti yuz ming to‘qson to‘qqiz.",
+     "answer_format": "number",
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        11
+       ],
+       "page_text_sha256": [
+        "beb804f32709cf98f3def152e84877469558d9d1a5807a1a24e4e0637904b849"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch01",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-01-r1:q5",
+     "response_kind": "math_value",
+     "phase": "independent",
+     "prompt": "Raqamlar bilan yozing: to‘rt yuz uch ming o‘n.",
+     "answer_format": "number",
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        11
+       ],
+       "page_text_sha256": [
+        "beb804f32709cf98f3def152e84877469558d9d1a5807a1a24e4e0637904b849"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch01",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-01-r1:q6",
+     "response_kind": "math_value",
+     "phase": "independent",
+     "prompt": "Tushirib qoldirilgan sonni toping: $549\\,607 = 549\\,000 + \\square$",
+     "answer_format": "number",
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        11
+       ],
+       "page_text_sha256": [
+        "beb804f32709cf98f3def152e84877469558d9d1a5807a1a24e4e0637904b849"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch01",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-01-r1:q7",
+     "response_kind": "math_value",
+     "phase": "independent",
+     "prompt": "Hisoblang: $823\\,000 + 943$",
+     "answer_format": "number",
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        11
+       ],
+       "page_text_sha256": [
+        "beb804f32709cf98f3def152e84877469558d9d1a5807a1a24e4e0637904b849"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch01",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-01-r1:q8",
+     "response_kind": "concept_selection",
+     "phase": "independent",
+     "prompt": "800 040 soni so‘zlar bilan qanday yoziladi?",
+     "options": [
+      {
+       "id": "o1",
+       "label": "sakkiz yuz ming qirq"
+      },
+      {
+       "id": "o2",
+       "label": "sakkiz yuz qirq ming"
+      },
+      {
+       "id": "o3",
+       "label": "sakkiz ming qirq"
+      },
+      {
+       "id": "o4",
+       "label": "sakkiz yuz ming to‘rt yuz"
+      }
+     ],
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        10
+       ],
+       "page_text_sha256": [
+        "c01a32ab845289dae743879046c624b9eb258b9a03271522a13644b143a844c7"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch01",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-01-r1:q9",
+     "response_kind": "concept_selection",
+     "phase": "independent",
+     "prompt": "Qaysi son eng kichik: 43 029, 43 209 yoki 43 092?",
+     "options": [
+      {
+       "id": "o1",
+       "label": "43 029"
+      },
+      {
+       "id": "o2",
+       "label": "43 092"
+      },
+      {
+       "id": "o3",
+       "label": "43 209"
+      }
+     ],
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        7
+       ],
+       "page_text_sha256": [
+        "58c6ff057458e6c0a4da70ae0e9dcd66f8263c5a8542beef9fe6dfaca2442c3f"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch01",
+       "printed_pages": []
+      }
+     ]
+    }
+   ],
+   "answers": {},
+   "result": null
+  },
+  "answers": {
+   "math-5-p1-01-r1:q1": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-01-r1:q1",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "To‘g‘ri! O‘nta yuz ming bir millionni tashkil qiladi.",
+    "solution": [
+     {
+      "body": "10 ta yuz ming = 1 million = 1 000 000."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       8
+      ],
+      "page_text_sha256": [
+       "0994118d76e78e897b4ca782e4427913c06820274ba4339124435aef3456a32d"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch01",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "10 ta"
+   },
+   "math-5-p1-01-r1:q2": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-01-r1:q2",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "Ajoyib! Bir millionda 1000 ta ming bor.",
+    "solution": [
+     {
+      "body": "10 ta yuz ming = 1000 ta ming = 1 million."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       8
+      ],
+      "page_text_sha256": [
+       "0994118d76e78e897b4ca782e4427913c06820274ba4339124435aef3456a32d"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch01",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "1000"
+   },
+   "math-5-p1-01-r1:q3": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-01-r1:q3",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "To‘g‘ri! 3 raqami yuz minglar xonasida turibdi.",
+    "solution": [
+     {
+      "body": "3 raqami yuz minglar xonasida."
+     },
+     {
+      "body": "3 ta yuz ming = 300 000."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       9
+      ],
+      "page_text_sha256": [
+       "fd4465838773bfeb61ad12e7278ad7b9d9ef522ebeabe44d5f12ab1d7089741c"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch01",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "300 000"
+   },
+   "math-5-p1-01-r1:q4": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-01-r1:q4",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "Barakalla! 700 099.",
+    "solution": [
+     {
+      "body": "Yetti yuz ming = 700 000."
+     },
+     {
+      "body": "To‘qson to‘qqiz = 99."
+     },
+     {
+      "body": "700 000 + 99 = 700 099."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       11
+      ],
+      "page_text_sha256": [
+       "beb804f32709cf98f3def152e84877469558d9d1a5807a1a24e4e0637904b849"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch01",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "700 099"
+   },
+   "math-5-p1-01-r1:q5": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-01-r1:q5",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "To‘g‘ri! 403 010.",
+    "solution": [
+     {
+      "body": "To‘rt yuz uch ming = 403 000."
+     },
+     {
+      "body": "403 000 + 10 = 403 010."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       11
+      ],
+      "page_text_sha256": [
+       "beb804f32709cf98f3def152e84877469558d9d1a5807a1a24e4e0637904b849"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch01",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "403 010"
+   },
+   "math-5-p1-01-r1:q6": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-01-r1:q6",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "To‘g‘ri! 549 000 + 607 = 549 607.",
+    "solution": [
+     {
+      "body": "549 607 = 549 000 + 607."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       11
+      ],
+      "page_text_sha256": [
+       "beb804f32709cf98f3def152e84877469558d9d1a5807a1a24e4e0637904b849"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch01",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "607"
+   },
+   "math-5-p1-01-r1:q7": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-01-r1:q7",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "Ajoyib! 823 943.",
+    "solution": [
+     {
+      "body": "823 000 + 943 = 823 943."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       11
+      ],
+      "page_text_sha256": [
+       "beb804f32709cf98f3def152e84877469558d9d1a5807a1a24e4e0637904b849"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch01",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "823 943"
+   },
+   "math-5-p1-01-r1:q8": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-01-r1:q8",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "To‘g‘ri! 800 ming va 40.",
+    "solution": [
+     {
+      "body": "800 040 = 800 000 + 40."
+     },
+     {
+      "body": "So‘zlar bilan: sakkiz yuz ming qirq."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       10
+      ],
+      "page_text_sha256": [
+       "c01a32ab845289dae743879046c624b9eb258b9a03271522a13644b143a844c7"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch01",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "sakkiz yuz ming qirq"
+   },
+   "math-5-p1-01-r1:q9": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-01-r1:q9",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "To‘g‘ri! Uchala sonda 43 ta minglik bor. 43 029 va 43 092 da yuzlik yo‘q, 2 ta o‘nlik esa 9 ta o‘nlikdan kichikroq.",
+    "solution": [
+     {
+      "body": "Uchala sonda ham 43 ta minglik bor."
+     },
+     {
+      "body": "43 209 da 2 ta yuzlik bor, qolgan ikkitasida yuzlik yo‘q."
+     },
+     {
+      "body": "43 029 da 2 ta o‘nlik, 43 092 da 9 ta o‘nlik bor. Demak, 43 029 — eng kichik son."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       7
+      ],
+      "page_text_sha256": [
+       "58c6ff057458e6c0a4da70ae0e9dcd66f8263c5a8542beef9fe6dfaca2442c3f"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch01",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "43 029"
+   }
+  },
+  "result": {
+   "assessment_version": 2,
+   "attempt_id": "m1:900777:fixture-math-5-p1-01-r1",
+   "lesson_key": "math-5-p1-01-r1",
+   "score": 9,
+   "total": 9,
+   "score_pct": 100.0,
+   "passed": true,
+   "xp_awarded": 20,
+   "xp_total": 20,
+   "streak_days": 1,
+   "completion_threshold_pct": 60
+  }
+ },
+ "math-5-p1-30-r1": {
+  "attempt": {
+   "assessment_version": 2,
+   "attempt_id": "m1:900777:fixture-math-5-p1-30-r1",
+   "lesson_key": "math-5-p1-30-r1",
+   "expires_at": "2030-01-01T00:00:00Z",
+   "title": "Kvadratli panjarada fazoviy jismlarning turli ko‘rinishlarini chizish",
+   "content": {
+    "cards": [
+     {
+      "title": "Yuqoridan ko‘rinish",
+      "body": "Jismga tepadan tik qarang. Kvadratli panjarada har bir kub ustunining o‘rniga bittadan katak belgilang.",
+      "source_refs": [
+       {
+        "book_id": "math-uz-g5-p1",
+        "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+        "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+        "pdf_pages": [
+         122
+        ],
+        "page_text_sha256": [
+         "f83adb4c4e2b7798d9a8699a9467cbaa55c2f4776d0c2f3a9f4486c0bbed827c"
+        ],
+        "verification": "pdf_text_quote_checked",
+        "chapter_id": "math-5-p1-ch05",
+        "printed_pages": []
+       }
+      ],
+      "figure": {
+       "kind": "cubes",
+       "cubes": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ],
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "title": "Olddan ko‘rinish",
+      "body": "Jismga old tomondan tik qarang. Bir-birining ortida, bir xil balandlikda turgan kublar panjarada bitta katakka tushadi.",
+      "source_refs": [
+       {
+        "book_id": "math-uz-g5-p1",
+        "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+        "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+        "pdf_pages": [
+         122
+        ],
+        "page_text_sha256": [
+         "f83adb4c4e2b7798d9a8699a9467cbaa55c2f4776d0c2f3a9f4486c0bbed827c"
+        ],
+        "verification": "pdf_text_quote_checked",
+        "chapter_id": "math-5-p1-ch05",
+        "printed_pages": []
+       }
+      ],
+      "figure": {
+       "kind": "cubes",
+       "cubes": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         1,
+         1
+        ],
+        [
+         0,
+         0,
+         2
+        ]
+       ]
+      }
+     },
+     {
+      "title": "Yondan ko‘rinish",
+      "body": "Jismga yon tomondan tik qarang. Yon tomondan ko‘rinadigan kvadrat yuzlarning har biri uchun bittadan katak belgilang.",
+      "source_refs": [
+       {
+        "book_id": "math-uz-g5-p1",
+        "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+        "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+        "pdf_pages": [
+         122
+        ],
+        "page_text_sha256": [
+         "f83adb4c4e2b7798d9a8699a9467cbaa55c2f4776d0c2f3a9f4486c0bbed827c"
+        ],
+        "verification": "pdf_text_quote_checked",
+        "chapter_id": "math-5-p1-ch05",
+        "printed_pages": []
+       }
+      ]
+     }
+    ],
+    "examples": [
+     {
+      "title": "Tepadagi o‘rinlar",
+      "body": "Jismning yuqoridan ko‘rinishini chizish uchun nechta katak belgilanadi?",
+      "steps": [
+       {
+        "body": "Pastki qatlamda kublar uchta turli o‘rinda turibdi."
+       },
+       {
+        "body": "Tepadagi kub ulardan birining ustida. Yuqoridan 3 ta katak ko‘rinadi."
+       },
+       {
+        "body": "Javob: 3 ta"
+       }
+      ],
+      "source_refs": [
+       {
+        "book_id": "math-uz-g5-p1",
+        "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+        "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+        "pdf_pages": [
+         122
+        ],
+        "page_text_sha256": [
+         "f83adb4c4e2b7798d9a8699a9467cbaa55c2f4776d0c2f3a9f4486c0bbed827c"
+        ],
+        "verification": "pdf_text_quote_checked",
+        "chapter_id": "math-5-p1-ch05",
+        "printed_pages": []
+       }
+      ],
+      "figure": {
+       "kind": "cubes",
+       "cubes": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ],
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "title": "Olddagi qatorlar",
+      "body": "Jismni olddan ko‘rish uchun uning eniga va balandligiga qarang. Nechta katak belgilanadi?",
+      "steps": [
+       {
+        "body": "Kubchalar bir ustunda, chuqurlik bo‘ylab joylashgan."
+       },
+       {
+        "body": "Eng baland joyda uchta kub ustma-ust turibdi. Olddan bitta ustunda 3 ta katak belgilanadi."
+       },
+       {
+        "body": "Javob: 3 ta"
+       }
+      ],
+      "source_refs": [
+       {
+        "book_id": "math-uz-g5-p1",
+        "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+        "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+        "pdf_pages": [
+         122
+        ],
+        "page_text_sha256": [
+         "f83adb4c4e2b7798d9a8699a9467cbaa55c2f4776d0c2f3a9f4486c0bbed827c"
+        ],
+        "verification": "pdf_text_quote_checked",
+        "chapter_id": "math-5-p1-ch05",
+        "printed_pages": []
+       }
+      ],
+      "figure": {
+       "kind": "cubes",
+       "cubes": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         1,
+         1
+        ],
+        [
+         0,
+         0,
+         2
+        ]
+       ]
+      }
+     }
+    ],
+    "formulas": [],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       122,
+       123
+      ],
+      "page_text_sha256": [
+       "f83adb4c4e2b7798d9a8699a9467cbaa55c2f4776d0c2f3a9f4486c0bbed827c",
+       "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch05",
+      "printed_pages": []
+     }
+    ],
+    "xp_reward": 20,
+    "chapter": {
+     "id": "math-5-p1-ch05",
+     "title": "Hajm"
+    },
+    "book": {
+     "title": "Matematika 5-sinf, 1-qism (AHA! Matematika)",
+     "part": 1
+    }
+   },
+   "questions": [
+    {
+     "key": "math-5-p1-30-r1:q1",
+     "response_kind": "concept_selection",
+     "phase": "guided",
+     "prompt": "Jismga yuqoridan qarasangiz, kvadratli panjarada nechta kvadrat katakni belgilaysiz?",
+     "figure": {
+      "kind": "cubes",
+      "cubes": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        2,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        2
+       ]
+      ]
+     },
+     "options": [
+      {
+       "id": "o1",
+       "label": "3"
+      },
+      {
+       "id": "o2",
+       "label": "4"
+      },
+      {
+       "id": "o3",
+       "label": "2"
+      }
+     ],
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        123
+       ],
+       "page_text_sha256": [
+        "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch05",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-30-r1:q2",
+     "response_kind": "math_value",
+     "phase": "guided",
+     "prompt": "Jismga olddan qarasangiz, kvadratli panjarada nechta kvadrat katakni belgilaysiz?",
+     "figure": {
+      "kind": "cubes",
+      "cubes": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        0,
+        1,
+        1
+       ]
+      ]
+     },
+     "answer_format": "number",
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        123
+       ],
+       "page_text_sha256": [
+        "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch05",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-30-r1:q3",
+     "response_kind": "math_value",
+     "phase": "independent",
+     "prompt": "Jismga yondan qarasangiz, kvadratli panjarada nechta kvadrat katakni belgilaysiz?",
+     "figure": {
+      "kind": "cubes",
+      "cubes": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        2,
+        0
+       ],
+       [
+        0,
+        2,
+        1
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        1
+       ]
+      ]
+     },
+     "answer_format": "number",
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        123
+       ],
+       "page_text_sha256": [
+        "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch05",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-30-r1:q4",
+     "response_kind": "math_value",
+     "phase": "independent",
+     "prompt": "Jismga yuqoridan qarasangiz, kvadratli panjarada nechta kvadrat katakni belgilaysiz?",
+     "figure": {
+      "kind": "cubes",
+      "cubes": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        2,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        2,
+        0,
+        1
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        2,
+        1,
+        0
+       ]
+      ]
+     },
+     "answer_format": "number",
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        123
+       ],
+       "page_text_sha256": [
+        "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch05",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-30-r1:q5",
+     "response_kind": "concept_selection",
+     "phase": "independent",
+     "prompt": "Jismga yuqoridan qarasangiz, kvadratli panjarada nechta kvadrat katakni belgilaysiz?",
+     "figure": {
+      "kind": "cubes",
+      "cubes": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        2,
+        1,
+        0
+       ],
+       [
+        1,
+        2,
+        0
+       ],
+       [
+        2,
+        2,
+        0
+       ],
+       [
+        2,
+        2,
+        1
+       ]
+      ]
+     },
+     "options": [
+      {
+       "id": "o1",
+       "label": "7"
+      },
+      {
+       "id": "o2",
+       "label": "5"
+      },
+      {
+       "id": "o3",
+       "label": "6"
+      }
+     ],
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        123
+       ],
+       "page_text_sha256": [
+        "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch05",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-30-r1:q6",
+     "response_kind": "math_value",
+     "phase": "independent",
+     "prompt": "Jismga olddan qarasangiz, kvadratli panjarada nechta kvadrat katakni belgilaysiz?",
+     "figure": {
+      "kind": "cubes",
+      "cubes": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        2,
+        0
+       ],
+       [
+        2,
+        2,
+        0
+       ],
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        2,
+        2,
+        1
+       ],
+       [
+        2,
+        2,
+        2
+       ]
+      ]
+     },
+     "answer_format": "number",
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        123
+       ],
+       "page_text_sha256": [
+        "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch05",
+       "printed_pages": []
+      }
+     ]
+    },
+    {
+     "key": "math-5-p1-30-r1:q7",
+     "response_kind": "math_value",
+     "phase": "independent",
+     "prompt": "Jismga yondan qarasangiz, kvadratli panjarada nechta kvadrat katakni belgilaysiz?",
+     "figure": {
+      "kind": "cubes",
+      "cubes": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        2,
+        0
+       ],
+       [
+        1,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        2,
+        1
+       ],
+       [
+        0,
+        2,
+        2
+       ],
+       [
+        1,
+        2,
+        1
+       ]
+      ]
+     },
+     "answer_format": "number",
+     "source_refs": [
+      {
+       "book_id": "math-uz-g5-p1",
+       "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+       "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+       "pdf_pages": [
+        123
+       ],
+       "page_text_sha256": [
+        "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+       ],
+       "verification": "pdf_text_quote_checked",
+       "chapter_id": "math-5-p1-ch05",
+       "printed_pages": []
+      }
+     ]
+    }
+   ],
+   "answers": {},
+   "result": null
+  },
+  "answers": {
+   "math-5-p1-30-r1:q1": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-30-r1:q1",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "To‘g‘ri! Yuqoridagi ikki kub shu o‘rinlardan birining ustida turibdi. Tepadan 3 ta kvadrat ko‘rinadi.",
+    "solution": [
+     {
+      "body": "Pastki qatlamda 3 ta turli o‘rin bor."
+     },
+     {
+      "body": "Yuqoridagi ikki kub shu o‘rinlardan birining ustida turibdi. Tepadan 3 ta kvadrat ko‘rinadi."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       123
+      ],
+      "page_text_sha256": [
+       "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch05",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "3"
+   },
+   "math-5-p1-30-r1:q2": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-30-r1:q2",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "To‘g‘ri! Ikkinchi qatlamda bitta katak bor. Olddan jami 3 ta kvadrat ko‘rinadi.",
+    "solution": [
+     {
+      "body": "Pastki qatlamda chapdan o‘ngga ikkita katak ko‘rinadi."
+     },
+     {
+      "body": "Ikkinchi qatlamda bitta katak bor. Olddan jami 3 ta kvadrat ko‘rinadi."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       123
+      ],
+      "page_text_sha256": [
+       "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch05",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "3"
+   },
+   "math-5-p1-30-r1:q3": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-30-r1:q3",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "To‘g‘ri! Ikkinchi qatlamda ikkita chuqurlik o‘rni bor. Yondan jami 5 ta kvadrat ko‘rinadi.",
+    "solution": [
+     {
+      "body": "Pastki qatlamda uchta chuqurlik o‘rni bor."
+     },
+     {
+      "body": "Ikkinchi qatlamda ikkita chuqurlik o‘rni bor. Yondan jami 5 ta kvadrat ko‘rinadi."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       123
+      ],
+      "page_text_sha256": [
+       "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch05",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "5"
+   },
+   "math-5-p1-30-r1:q4": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-30-r1:q4",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "To‘g‘ri! Tepasidagi kublar yangi o‘rin hosil qilmaydi. Yuqoridan 6 ta kvadrat ko‘rinadi.",
+    "solution": [
+     {
+      "body": "Pastki qatlamda har birida 3 tadan kub bor ikkita qator bor."
+     },
+     {
+      "body": "Tepasidagi kublar yangi o‘rin hosil qilmaydi. Yuqoridan 6 ta kvadrat ko‘rinadi."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       123
+      ],
+      "page_text_sha256": [
+       "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch05",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "6"
+   },
+   "math-5-p1-30-r1:q5": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-30-r1:q5",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "To‘g‘ri! Yuqoridan 6 ta kvadrat ko‘rinadi.",
+    "solution": [
+     {
+      "body": "Pastki qatlamda 3 ta qatorda 2 tadan o‘rin bor."
+     },
+     {
+      "body": "Yuqoridan 6 ta kvadrat ko‘rinadi."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       123
+      ],
+      "page_text_sha256": [
+       "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch05",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "6"
+   },
+   "math-5-p1-30-r1:q6": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-30-r1:q6",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "To‘g‘ri! Olddan jami 6 ta kvadrat ko‘rinadi.",
+    "solution": [
+     {
+      "body": "Pastki qatlamda 3 ta, keyingisida 2 ta, eng yuqorisida 1 ta kvadrat ko‘rinadi."
+     },
+     {
+      "body": "Olddan jami 6 ta kvadrat ko‘rinadi."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       123
+      ],
+      "page_text_sha256": [
+       "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch05",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "6"
+   },
+   "math-5-p1-30-r1:q7": {
+    "assessment_version": 2,
+    "assessment_key": "math-5-p1-30-r1:q7",
+    "is_correct": true,
+    "code": "correct",
+    "feedback": "To‘g‘ri! Yondan jami 6 ta kvadrat ko‘rinadi.",
+    "solution": [
+     {
+      "body": "Chuqurlik bo‘yicha uch qatorning balandligi 2, 1 va 3 kubga teng."
+     },
+     {
+      "body": "Yondan jami 6 ta kvadrat ko‘rinadi."
+     }
+    ],
+    "source_refs": [
+     {
+      "book_id": "math-uz-g5-p1",
+      "file_name": "matematika-5-sinf-uz-1-qism.pdf",
+      "sha256": "4df6918725f31e471db57037ea2c9cf134aa275d673c5f5240acd9c1d6b8a24d",
+      "pdf_pages": [
+       123
+      ],
+      "page_text_sha256": [
+       "42e8f24a04e25821ca411acb8759aa316373d6c795db25f51ab5809b294ca1df"
+      ],
+      "verification": "pdf_text_quote_checked",
+      "chapter_id": "math-5-p1-ch05",
+      "printed_pages": []
+     }
+    ],
+    "correct_answer": "6"
+   }
+  },
+  "result": {
+   "assessment_version": 2,
+   "attempt_id": "m1:900777:fixture-math-5-p1-30-r1",
+   "lesson_key": "math-5-p1-30-r1",
+   "score": 7,
+   "total": 7,
+   "score_pct": 100.0,
+   "passed": true,
+   "xp_awarded": 20,
+   "xp_total": 20,
+   "streak_days": 1,
+   "completion_threshold_pct": 60
+  }
+ }
+}

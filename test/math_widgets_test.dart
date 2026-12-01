@@ -217,6 +217,14 @@ void main() {
     expect(plainMath(r'$x^2 + \sqrt{9}$'), 'x² + √9');
   });
 
+  test('plain AI formulas read like the textbook', () {
+    expect(MathText.plainToTex('3/4 + 1/4'), r'\frac{3}{4} + \frac{1}{4}');
+    expect(MathText.plainToTex('(8 - 3)*4'), r'(8 - 3) \cdot 4');
+    // Decimals and existing LaTeX are left alone.
+    expect(MathText.plainToTex('0,5/2'), '0,5/2');
+    expect(MathText.plainToTex(r'\frac{1}{2}*x'), r'\frac{1}{2}*x');
+  });
+
   group('MathExpression', () {
     double at(String e, double x) =>
         MathExpression.tryParse(e)!.evaluate({'x': x});

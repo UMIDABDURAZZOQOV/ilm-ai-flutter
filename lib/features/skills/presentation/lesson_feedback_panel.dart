@@ -6,6 +6,7 @@ import '../../../core/theme/ilm_design.dart';
 import '../../../core/widgets/duo_chrome.dart';
 import '../../../core/widgets/mascot_image.dart';
 import '../../../core/widgets/animated_ilmo.dart';
+import '../../../core/widgets/math_text.dart';
 import '../../../core/utils/reviewed_text.dart';
 import 'skill_ui.dart';
 
@@ -120,7 +121,7 @@ class LessonFeedbackPanel extends StatelessWidget {
                       ),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
-              Text(
+              MathText(
                 correctAnswer,
                 style: Theme.of(context).textTheme.titleSmall,
               ),
@@ -129,7 +130,7 @@ class LessonFeedbackPanel extends StatelessWidget {
         ],
         if (visibleExplanation.isNotEmpty) ...[
           const SizedBox(height: 8),
-          Text(
+          MathText(
             visibleExplanation,
             style: Theme.of(context).textTheme.bodyMedium,
           ),

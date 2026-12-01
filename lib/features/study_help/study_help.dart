@@ -1,3 +1,4 @@
+import '../../core/widgets/math_text.dart';
 import '../../core/config/integrated_beta.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -587,7 +588,9 @@ class _StudyHelpSheetState extends ConsumerState<StudyHelpSheet> {
                                       as List)
                                 Padding(
                                   padding: const EdgeInsets.only(bottom: 12),
-                                  child: SelectableText('${paragraph['text']}'),
+                                  child: mathOrSelectable(
+                                    '${paragraph['text']}',
+                                  ),
                                 ),
                               Text(
                                 tr(
@@ -676,7 +679,7 @@ class _StudyHelpSheetState extends ConsumerState<StudyHelpSheet> {
                               )
                             : turn.answer['evidence'] as List) ...[
                       const SizedBox(height: 12),
-                      SelectableText('${raw['text']}'),
+                      mathOrSelectable('${raw['text']}'),
                       if (!reviewedLearning)
                         for (final source in raw['source_refs'] as List? ?? [])
                           ContentSourceButton(

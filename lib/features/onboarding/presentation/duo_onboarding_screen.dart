@@ -1553,6 +1553,7 @@ class _DuoOnboardingScreenState extends ConsumerState<DuoOnboardingScreen> {
   IconData _getSubjectIcon(String? iconName) {
     switch (iconName?.toLowerCase()) {
       case 'math':
+      case 'calculate':
       case 'calculator':
         return Icons.calculate_outlined;
       case 'physics':

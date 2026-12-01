@@ -9,6 +9,7 @@ import '../../physics/data/physics_repository.dart' as physics;
 import '../../chemistry/data/chemistry_repository.dart' as chemistry;
 import '../../world_history/data/world_history_repository.dart' as world;
 import '../../uzbekistan_history/data/history_repository.dart' as history;
+import '../../mathematics/data/math_repository.dart' as mathematics;
 
 typedef Json = Map<String, dynamic>;
 List<Json> jsonRows(dynamic value) =>
@@ -28,6 +29,7 @@ class AssessmentRepository {
     'kimyo' => chemistry.ChemistryRepository(dio).checked,
     'jahon_tarixi' => world.WorldHistoryRepository(dio).checked,
     'ozbekiston_tarixi' => history.HistoryRepository(dio).checked,
+    'matematika' => mathematics.MathRepository(dio).checked,
     _ => throw StateError('Subject has no v2 assessment engine'),
   };
   AssessmentRepository(this.dio, this.subject);
@@ -46,7 +48,8 @@ class AssessmentRepository {
     return result;
   }
 
-  String get prefix => '${reviewedMobileRelease ? '/mobile' : '/beta'}/v2/$subject';
+  String get prefix =>
+      '${reviewedMobileRelease ? '/mobile' : '/beta'}/v2/$subject';
   static String requestId() => physics.PhysicsRepository.requestId();
   static String storageKey(
     String origin,

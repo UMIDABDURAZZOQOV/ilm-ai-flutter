@@ -39,6 +39,8 @@ const betaSubjectSlugs = {
   'kimyo',
   'ozbekiston_tarixi',
   'jahon_tarixi',
+  // Opens once the server releases it (MATH_RELEASE); a closed card until then.
+  'matematika',
 };
 
 bool isBetaOrigin(Uri uri) {

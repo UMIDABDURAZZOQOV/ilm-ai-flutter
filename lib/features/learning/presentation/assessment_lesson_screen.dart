@@ -25,6 +25,9 @@ import '../../chemistry/presentation/chemistry_display_text.dart';
 import '../../world_history/presentation/world_history_answer_editor.dart';
 import '../../world_history/presentation/world_history_display_text.dart';
 import '../../uzbekistan_history/presentation/history_answer_editor.dart';
+import '../../mathematics/presentation/math_answer_editor.dart';
+import '../../../core/widgets/math_figure.dart';
+import '../../../core/widgets/math_text.dart';
 import '../data/assessment_repository.dart';
 import '../../study_help/study_help.dart';
 import '../../../core/config/integrated_beta.dart';
@@ -442,6 +445,9 @@ class _AssessmentSessionState extends ConsumerState<_AssessmentSession>
       final order = (_draft['order'] as List?)?.length ?? 0;
       return items > 0 && order >= items;
     }
+    if (_question['response_kind'] == 'math_value') {
+      return (_draft['value'] as String? ?? '').trim().isNotEmpty;
+    }
     return true;
   }
 
@@ -612,9 +618,15 @@ class _AssessmentSessionState extends ConsumerState<_AssessmentSession>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(_display(title), style: Theme.of(context).textTheme.titleLarge),
+          MathText(
+            _display(title),
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 16),
-          Text(_display(body), style: Theme.of(context).textTheme.bodyLarge),
+          MathText(
+            _display(body),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
           if (child != null) ...[const SizedBox(height: 12), child],
         ],
       ),
@@ -655,10 +667,16 @@ class _AssessmentSessionState extends ConsumerState<_AssessmentSession>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (item['figure'] is Map) ...[
+                MathFigure(Map<String, dynamic>.from(item['figure'] as Map)),
+                const SizedBox(height: 12),
+              ],
               for (final (i, step) in jsonRows(item['steps'] ?? []).indexed)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: Text('${i + 1}. ${_display(step['body'] as String)}'),
+                  child: MathText(
+                    '${i + 1}. ${_display(step['body'] as String)}',
+                  ),
                 ),
               if (item['section'] == 'reflection') ...[
                 Text(
@@ -724,6 +742,14 @@ class _AssessmentSessionState extends ConsumerState<_AssessmentSession>
         onChanged: changed,
         feedback: _feedback,
       ),
+      'matematika' => MathAnswerEditor(
+        key: key,
+        question: question,
+        draft: _draft,
+        enabled: enabled,
+        onChanged: changed,
+        feedback: _feedback,
+      ),
       _ => const SizedBox.shrink(),
     };
   }
@@ -747,7 +773,7 @@ class _AssessmentSessionState extends ConsumerState<_AssessmentSession>
         IlmoQuestionCallout(
           verdict: _feedback?['is_correct'] as bool?,
           reactionKey: _question['key'] as Object,
-          prompt: Text(
+          prompt: MathText(
             _display(_question['prompt'] as String),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w700,
@@ -755,6 +781,10 @@ class _AssessmentSessionState extends ConsumerState<_AssessmentSession>
             ),
           ),
         ),
+        if (_question['figure'] is Map) ...[
+          const SizedBox(height: 16),
+          MathFigure(Map<String, dynamic>.from(_question['figure'] as Map)),
+        ],
         const SizedBox(height: 20),
         _answerEditor(
           _question,

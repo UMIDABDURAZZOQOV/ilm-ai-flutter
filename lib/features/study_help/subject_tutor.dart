@@ -1,3 +1,4 @@
+import '../../core/widgets/math_text.dart';
 import 'dart:async';
 
 import 'package:dio/dio.dart';
@@ -19,6 +20,7 @@ const subjectTutorNames = {
   'kimyo': 'Kimyo',
   'ozbekiston_tarixi': 'O‘zbekiston tarixi',
   'jahon_tarixi': 'Jahon tarixi',
+  'matematika': 'Matematika',
 };
 
 class SubjectTutorRepository {
@@ -362,6 +364,7 @@ class _SubjectTutorScreenState extends ConsumerState<SubjectTutorScreen> {
       'biologiya' => tr('Biologiya', 'Биология', 'Biology'),
       'fizika' => tr('Fizika', 'Физика', 'Physics'),
       'kimyo' => tr('Kimyo', 'Химия', 'Chemistry'),
+      'matematika' => tr('Matematika', 'Математика', 'Mathematics'),
       'ozbekiston_tarixi' => tr(
         'O‘zbekiston tarixi',
         'История Узбекистана',
@@ -559,7 +562,7 @@ class _SubjectTutorScreenState extends ConsumerState<SubjectTutorScreen> {
                               ),
                               const SizedBox(height: 6),
                             ],
-                            SelectableText(
+                            mathOrSelectable(
                               turn.text,
                               style: TextStyle(
                                 color: turn.user

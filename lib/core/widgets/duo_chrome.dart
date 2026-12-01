@@ -5,6 +5,7 @@ import '../theme/app_theme.dart';
 import '../config/integrated_beta.dart';
 import 'motion.dart';
 import 'ilm_bottom_navigation.dart';
+import 'math_text.dart';
 import '../theme/ilm_design.dart';
 
 Color foregroundOn(Color background) => background.computeLuminance() > 0.179
@@ -267,7 +268,9 @@ class DuoChoiceCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
+                  // Matematika options carry $…$ formulas; plain text renders
+                  // exactly as before.
+                  child: MathText(
                     text,
                     style: TextStyle(
                       color: textColor,
