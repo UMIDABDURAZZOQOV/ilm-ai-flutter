@@ -31,7 +31,7 @@ class LearningInvitationCard extends StatelessWidget {
         children: [
           LayoutBuilder(
             builder: (context, constraints) {
-              const mascotSize = 100.0;
+              const mascotSize = 116.0;
               const inlineGap = 12.0;
               final scaler = MediaQuery.textScalerOf(context);
               final style = Theme.of(context).textTheme.titleLarge;

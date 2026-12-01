@@ -78,7 +78,7 @@ class StudyExitDialog extends StatelessWidget {
                     clipBehavior: Clip.none,
                     children: [
                       const Center(
-                        child: AnimatedIlmo(pose: MascotPose.sad, size: 132),
+                        child: AnimatedIlmo(pose: MascotPose.sad, size: 150),
                       ),
                       Positioned(
                         right: 0,

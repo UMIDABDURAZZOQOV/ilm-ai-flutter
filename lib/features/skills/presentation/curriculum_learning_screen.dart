@@ -180,7 +180,7 @@ class _CurriculumLearningScreenState
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            const AnimatedIlmo(pose: MascotPose.thinking, size: 168),
+            const AnimatedIlmo(pose: MascotPose.thinking, size: 192),
             Text(
               tr(
                 'Sinf yo‘llarini yuklab bo‘lmadi',
@@ -241,7 +241,7 @@ class _CurriculumLearningScreenState
                     ],
                   ),
                   const Center(
-                    child: AnimatedIlmo(pose: MascotPose.hello, size: 154),
+                    child: AnimatedIlmo(pose: MascotPose.hello, size: 176),
                   ),
                   Text(
                     tr(
@@ -498,7 +498,7 @@ class _CurriculumLearningScreenState
                         children: [
                           const AnimatedIlmo(
                             pose: MascotPose.explaining,
-                            size: 182,
+                            size: 204,
                           ),
                           Text(
                             current.sourceBlocked

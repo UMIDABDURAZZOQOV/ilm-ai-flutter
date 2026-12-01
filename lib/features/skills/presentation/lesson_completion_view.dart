@@ -101,7 +101,7 @@ class LessonCompletionView extends StatelessWidget {
                         activity: celebrate
                             ? IlmoActivity.celebrating
                             : IlmoActivity.encouraging,
-                        size: short ? 104 : 157,
+                        size: short ? 120 : 190,
                       ),
                     ),
                     const SizedBox(height: 16),

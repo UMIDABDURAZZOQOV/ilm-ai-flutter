@@ -43,8 +43,8 @@ class IlmoQuestionCallout extends StatelessWidget {
                   : verdict!
                   ? IlmoActivity.success
                   : IlmoActivity.encouraging,
-              // 116 leaves the bubble room for the question on 360 dp phones.
-              size: compact ? 84 : 116,
+              // 132 still leaves the bubble room for the question on 360 dp phones.
+              size: compact ? 92 : 132,
               reactionKey: '$reactionKey:$verdict',
             ),
           ),

@@ -241,7 +241,7 @@ class _SubjectHomeScreenState extends ConsumerState<SubjectHomeScreen> {
                 padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
                 children: [
                   const Center(
-                    child: AnimatedIlmo(pose: MascotPose.hello, size: 168),
+                    child: AnimatedIlmo(pose: MascotPose.hello, size: 192),
                   ),
                   const SizedBox(height: 20),
                   Text(

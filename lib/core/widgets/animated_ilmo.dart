@@ -51,7 +51,7 @@ class _AnimatedIlmoState extends State<AnimatedIlmo>
   )..addStatusListener(_reactionStatus);
   late final _idle = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 3600),
+    duration: const Duration(milliseconds: 4000),
   );
   bool _foreground = true;
   bool _artReady = false;
@@ -67,19 +67,9 @@ class _AnimatedIlmoState extends State<AnimatedIlmo>
         MascotPose.sad => IlmoActivity.encouraging,
       };
 
+  /// Each reaction plays at the length it was authored with (ilmo_motion.json).
   Duration get _reactionDuration =>
-      widget.reactionDuration ??
-      Duration(
-        milliseconds: switch (_activity) {
-          IlmoActivity.greeting => 2400,
-          IlmoActivity.listening => 1450,
-          IlmoActivity.thinking => 2800,
-          IlmoActivity.explaining => 2600,
-          IlmoActivity.encouraging => 1650,
-          IlmoActivity.success => 1100,
-          IlmoActivity.celebrating => 2900,
-        },
-      );
+      widget.reactionDuration ?? IlmoRig.reactionDuration(_activity);
   @override
   void initState() {
     super.initState();
@@ -151,9 +141,11 @@ class _AnimatedIlmoState extends State<AnimatedIlmo>
       _motion.value = 1;
       _syncIdle();
     } else if (widget.thinking) {
+      _motion.duration = _reactionDuration;
       if (!_motion.isAnimating) _motion.repeat();
     } else if (!_reactionPlayed) {
       _reactionPlayed = true;
+      _motion.duration = _reactionDuration;
       _motion.forward(from: 0);
     } else {
       _syncIdle();

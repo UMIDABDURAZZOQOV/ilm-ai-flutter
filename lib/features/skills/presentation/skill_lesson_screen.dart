@@ -626,7 +626,7 @@ class _SkillLessonScreenState extends ConsumerState<SkillLessonScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const AnimatedIlmo(pose: MascotPose.sad, size: 154),
+                  const AnimatedIlmo(pose: MascotPose.sad, size: 176),
                   const SizedBox(height: 16),
                   Text(
                     _expired
@@ -738,7 +738,7 @@ class _SkillLessonScreenState extends ConsumerState<SkillLessonScreen> {
                                       const SizedBox(width: 12),
                                       const AnimatedIlmo(
                                         pose: MascotPose.explaining,
-                                        size: 124,
+                                        size: 150,
                                       ),
                                     ],
                                   ),

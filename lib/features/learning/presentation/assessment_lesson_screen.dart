@@ -646,7 +646,7 @@ class _AssessmentSessionState extends ConsumerState<_AssessmentSession>
         ],
         AnimatedIlmo(
           pose: MascotPose.explaining,
-          size: 132,
+          size: 160,
           reactionKey: _teachingIndex,
         ),
         _panel(

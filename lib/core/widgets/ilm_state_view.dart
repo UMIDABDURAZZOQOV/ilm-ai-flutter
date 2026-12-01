@@ -24,7 +24,7 @@ class IlmLoadingView extends StatelessWidget {
               const ExcludeSemantics(
                 child: AnimatedIlmo(
                   pose: MascotPose.thinking,
-                  size: 96,
+                  size: 112,
                   motionEnabled: false,
                 ),
               ),
@@ -109,7 +109,7 @@ class IlmStateView extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const ExcludeSemantics(
-                child: AnimatedIlmo(pose: MascotPose.sad, size: 140),
+                child: AnimatedIlmo(pose: MascotPose.sad, size: 160),
               ),
               const SizedBox(height: IlmSpace.md),
               Text(

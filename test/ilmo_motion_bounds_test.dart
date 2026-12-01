@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/animation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ilm_ai_flutter/core/widgets/ilmo_motion.dart';
 import 'package:ilm_ai_flutter/core/widgets/ilmo_rig.dart';
 
 void main() {
@@ -11,11 +12,22 @@ void main() {
   test(
     'every Ilmo activity keeps visible pixels inside its allocated box',
     () async {
-      final data = await rootBundle.load('assets/mascot/ilmo_rig_v1.png');
-      final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
-      final atlas = (await codec.getNextFrame()).image;
-      addTearDown(atlas.dispose);
-      addTearDown(codec.dispose);
+      Future<ui.Image> image(String asset) async {
+        final data = await rootBundle.load(asset);
+        final codec = await ui.instantiateImageCodec(
+          data.buffer.asUint8List(),
+        );
+        addTearDown(codec.dispose);
+        final frame = (await codec.getNextFrame()).image;
+        addTearDown(frame.dispose);
+        return frame;
+      }
+
+      final atlas = await image(IlmoRig.atlasAsset);
+      final plate = await image(IlmoRig.plateAsset);
+      final motion = IlmoMotion.parse(
+        await rootBundle.loadString(IlmoMotion.asset),
+      );
       const padding = 48;
       const extent = 240;
       const canvasExtent = extent + padding * 2;
@@ -23,15 +35,18 @@ void main() {
       // Reaction frames, then the settled idle loop (breath, sway, blink).
       final cases = [
         for (final activity in IlmoActivity.values) ...[
-          for (var frame = 0; frame <= 20; frame++)
-            (activity, frame / 20, null as double?),
-          for (var frame = 0; frame < 20; frame++)
-            (activity, 1.0, frame / 20),
+          for (var frame = 0; frame <= 40; frame++)
+            (activity, frame / 40, null as double?),
+          for (var frame = 0; frame < 40; frame++)
+            (activity, 1.0, frame / 40),
+          (activity, 1.0, -1.0), // static pose, no idle loop
         ],
       ];
       for (final (activity, progress, idlePhase) in cases) {
         final frame = idlePhase == null
             ? 'reaction ${progress.toStringAsFixed(2)}'
+            : idlePhase < 0
+            ? 'static pose'
             : 'idle ${idlePhase.toStringAsFixed(2)}';
         {
           final recorder = ui.PictureRecorder();
@@ -42,7 +57,11 @@ void main() {
             atlas,
             activity,
             progress,
-            idle: idlePhase == null ? null : AlwaysStoppedAnimation(idlePhase),
+            plate: plate,
+            data: motion,
+            idle: idlePhase == null || idlePhase < 0
+                ? null
+                : AlwaysStoppedAnimation(idlePhase),
           ).paint(canvas, const ui.Size.square(240));
           final picture = recorder.endRecording();
           final image = await picture.toImage(canvasExtent, canvasExtent);

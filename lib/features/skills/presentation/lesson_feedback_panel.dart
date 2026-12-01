@@ -92,7 +92,7 @@ class LessonFeedbackPanel extends StatelessWidget {
                 activity: correct
                     ? IlmoActivity.success
                     : IlmoActivity.encouraging,
-                size: 76,
+                size: 100,
               ),
             ],
           ],
