@@ -214,8 +214,23 @@ class MathText extends StatelessWidget {
         .replaceAll('*', r' \cdot ');
   }
 
+  static const _eaten = {
+    '\t': 't',
+    '\f': 'f',
+    '\b': 'b',
+    '\r': 'r',
+    '\x0b': 'v',
+  };
+
+  /// A TeX command written with one backslash in JSON arrives with a control
+  /// character instead ("\times" as TAB + "imes"); put the backslash back.
+  static String repairEscapes(String tex) => tex.replaceAllMapped(
+    RegExp('([\t\f\b\r\x0b])(?=[A-Za-z])'),
+    (m) => '\\${_eaten[m[1]]}',
+  );
+
   Math _formula(String tex, TextStyle base, MathStyle mathStyle) {
-    tex = plainToTex(tex);
+    tex = plainToTex(repairEscapes(tex));
     return Math.tex(
       tex,
       mathStyle: mathStyle,
@@ -227,16 +242,60 @@ class MathText extends StatelessWidget {
     );
   }
 
+  static final _breakBefore = RegExp(
+    r'^(=|<|>|:|\+|-|\\(times|cdot|div|leq?|geq?|neq?|approx)(?![A-Za-z]))',
+  );
+
+  /// Splits an inline formula before its top-level relations and operators
+  /// (=, +, −, ×, ·, :, ≤ …) so a long one can wrap. Each later piece starts
+  /// with `{}`: an empty atom that keeps TeX's spacing on both sides of the
+  /// operator, which a piece rendered on its own would otherwise drop
+  /// ("720 =2×2" instead of "720 = 2 × 2"). A sign after another operator,
+  /// an opening bracket or the start stays with its number (x = −5).
+  static List<String> splitInline(String tex) {
+    final pieces = <String>[];
+    var depth = 0, start = 0, lastSolid = '';
+    for (var i = 0; i < tex.length; i++) {
+      final c = tex[i];
+      if (c == '{') depth++;
+      if (c == '}') depth--;
+      if (depth == 0 && i > start) {
+        final op = _breakBefore.firstMatch(tex.substring(i));
+        final sign = op != null && (op[0] == '+' || op[0] == '-');
+        final unary =
+            sign && (lastSolid.isEmpty || '=<>:+-([{,^_'.contains(lastSolid));
+        if (op != null && !unary && tex.substring(start, i).trim().isNotEmpty) {
+          pieces.add(tex.substring(start, i));
+          start = i;
+        }
+      }
+      if (c.trim().isNotEmpty) lastSolid = c;
+      // A command name such as \times counts as an operator for the sign rule.
+      if (c == '\\') {
+        final command = _breakBefore.firstMatch(tex.substring(i));
+        if (command != null) {
+          i += command[0]!.length - 1;
+          lastSolid = '+';
+        }
+      }
+    }
+    if (depth != 0) return [tex];
+    pieces.add(tex.substring(start));
+    return [
+      for (var n = 0; n < pieces.length; n++)
+        n == 0 ? pieces[n] : '{}${pieces[n]}',
+    ];
+  }
+
   /// The formula as line-breakable pieces; one piece when it cannot split.
   List<Widget> _inlineParts(String tex, TextStyle base) {
-    final math = _formula(tex, base, MathStyle.text);
-    if (math.parseError != null) return [math];
-    try {
-      final parts = math.texBreak().parts;
-      return parts.isEmpty ? [math] : parts;
-    } catch (_) {
-      return [math];
-    }
+    final whole = _formula(tex, base, MathStyle.text);
+    if (whole.parseError != null) return [whole];
+    final pieces = [
+      for (final piece in splitInline(plainToTex(repairEscapes(tex))))
+        _formula(piece, base, MathStyle.text),
+    ];
+    return pieces.any((p) => p.parseError != null) ? [whole] : pieces;
   }
 }
 

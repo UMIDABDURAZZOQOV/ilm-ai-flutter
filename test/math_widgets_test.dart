@@ -217,6 +217,43 @@ void main() {
     expect(plainMath(r'$x^2 + \sqrt{9}$'), 'x² + √9');
   });
 
+  test('a backslash eaten by a JSON escape is put back', () {
+    expect(MathText.repairEscapes('12=3\times4'), r'12=3\times4');
+    expect(MathText.repairEscapes('\frac{1}{2}'), r'\frac{1}{2}');
+    expect(MathText.repairEscapes('a\tb'), r'a\tb');
+    expect(MathText.repairEscapes('3\t4'), '3\t4');
+  });
+
+  test(
+    'long inline formulas break before operators and keep their spacing',
+    () {
+      expect(MathText.splitInline(r'720=2\times2\times5'), [
+        '720',
+        r'{}=2',
+        r'{}\times2',
+        r'{}\times5',
+      ]);
+      expect(MathText.splitInline('549 607 = 549 000 + 607'), [
+        '549 607 ',
+        '{}= 549 000 ',
+        '{}+ 607',
+      ]);
+      // Signs that belong to a number stay with it; braces are never split.
+      expect(MathText.splitInline('x = -5'), ['x ', '{}= -5']);
+      expect(MathText.splitInline(r'2^{-1} \cdot (-3)'), [
+        r'2^{-1} ',
+        r'{}\cdot (-3)',
+      ]);
+      expect(MathText.splitInline(r'\frac{a+b}{2} \le 10'), [
+        r'\frac{a+b}{2} ',
+        r'{}\le 10',
+      ]);
+      expect(MathText.splitInline(r'\left( a - b'), [r'\left( a ', '{}- b']);
+      expect(MathText.splitInline('12 : 3'), ['12 ', '{}: 3']);
+      expect(MathText.splitInline(r'\leftarrow x'), [r'\leftarrow x']);
+    },
+  );
+
   test('plain AI formulas read like the textbook', () {
     expect(MathText.plainToTex('3/4 + 1/4'), r'\frac{3}{4} + \frac{1}{4}');
     expect(MathText.plainToTex('(8 - 3)*4'), r'(8 - 3) \cdot 4');
