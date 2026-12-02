@@ -190,6 +190,16 @@ void _label(
   painter.paint(canvas, Offset(dx, dy));
 }
 
+void _dashedLine(Canvas canvas, Offset a, Offset b, Paint paint) {
+  const dash = 6.0, gap = 5.0;
+  final length = (b - a).distance;
+  if (length < 1e-6) return;
+  final unit = (b - a) / length;
+  for (var t = 0.0; t < length; t += dash + gap) {
+    canvas.drawLine(a + unit * t, a + unit * math.min(t + dash, length), paint);
+  }
+}
+
 class _NumberLinePainter extends CustomPainter {
   _NumberLinePainter(this.spec, this.colors);
   final Map<String, dynamic> spec;
@@ -560,7 +570,11 @@ class _GeometryPainter extends CustomPainter {
       final center = points['${c['center']}'];
       if (center != null) include(center, _num(c['radius']));
     }
-    const pad = 26.0;
+    final lengths = (spec['lengths'] as List? ?? const [])
+        .whereType<Map>()
+        .toList();
+    // Length labels sit outside the outline, so they need a wider margin.
+    final pad = lengths.isEmpty ? 26.0 : 46.0;
     final spanX = math.max(maxX - minX, 1e-6),
         spanY = math.max(maxY - minY, 1e-6);
     final scale = math.min(
@@ -593,11 +607,58 @@ class _GeometryPainter extends CustomPainter {
       );
       canvas.drawPath(path, stroke);
     }
+    // Every drawn line, by point names, to place names clear of them.
+    final lines = <(String, String)>[];
+    final edgeSteps = <Offset>[];
+    for (final polygon
+        in (spec['polygons'] as List? ?? const []).whereType<List>()) {
+      for (var i = 0; i < polygon.length; i++) {
+        final a = '${polygon[i]}', b = '${polygon[(i + 1) % polygon.length]}';
+        if (points[a] == null || points[b] == null) continue;
+        lines.add((a, b));
+        edgeSteps.add(points[b]! - points[a]!);
+      }
+    }
     for (final segment
         in (spec['segments'] as List? ?? const []).whereType<List>()) {
       if (segment.length != 2) continue;
       final a = points['${segment[0]}'], b = points['${segment[1]}'];
-      if (a != null && b != null) canvas.drawLine(map(a), map(b), stroke);
+      if (a != null && b != null) {
+        canvas.drawLine(map(a), map(b), stroke);
+        lines.add(('${segment[0]}', '${segment[1]}'));
+      }
+    }
+    // A box drawn as three visible faces names its back corner but draws no
+    // edge to it. Its hidden edges are the visible edges moved onto that
+    // corner, so they are drawn dashed, as the textbook does.
+    final used = <String>{
+      for (final (a, b) in lines) ...[a, b],
+      for (final c in circles) '${c['center']}',
+      for (final a
+          in (spec['angles'] as List? ?? const []).whereType<Map>()) ...[
+        '${a['vertex']}',
+        '${a['from']}',
+        '${a['to']}',
+      ],
+      for (final l in lengths) ...['${l['from']}', '${l['to']}'],
+    };
+    final dashed = Paint()
+      ..color = colors.textSecondary
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6;
+    for (final corner in points.keys.where((k) => !used.contains(k)).toList()) {
+      final p = points[corner]!;
+      for (final other in points.entries) {
+        if (other.key == corner) continue;
+        final step = other.value - p;
+        final hidden = edgeSteps.any(
+          (e) => (e - step).distance < 1e-6 || (e + step).distance < 1e-6,
+        );
+        if (hidden && !lines.contains((corner, other.key))) {
+          _dashedLine(canvas, map(p), map(other.value), dashed);
+          lines.add((corner, other.key));
+        }
+      }
     }
     for (final c in circles) {
       final center = points['${c['center']}'];
@@ -657,37 +718,68 @@ class _GeometryPainter extends CustomPainter {
         );
       }
     }
-    for (final length
-        in (spec['lengths'] as List? ?? const []).whereType<Map>()) {
+    final center = Offset(
+      points.values.map((p) => p.dx).reduce((a, b) => a + b) / points.length,
+      points.values.map((p) => p.dy).reduce((a, b) => a + b) / points.length,
+    );
+    final screenCenter = map(center);
+    for (final length in lengths) {
       final a = points['${length['from']}'], b = points['${length['to']}'];
       final label = length['label'];
       if (a == null || b == null || label is! String) continue;
       final pa = map(a), pb = map(b);
       final mid = (pa + pb) / 2;
       final d = pb - pa;
-      final normal = Offset(-d.dy, d.dx) / math.max(d.distance, 1e-6);
+      var normal = Offset(-d.dy, d.dx) / math.max(d.distance, 1e-6);
+      // Outside the figure, like the point names, never across its lines.
+      final out = mid - screenCenter;
+      if (out.dx * normal.dx + out.dy * normal.dy < 0) normal = -normal;
+      // A named point at the middle has its name there; go past it.
+      final crowded = points.values.any(
+        (p) => (map(p) - mid).distance < 24 && p != a && p != b,
+      );
       _label(
         canvas,
         label,
-        mid + normal * 14,
+        mid + normal * (crowded ? 28 : 8),
         color: colors.textSecondary,
         size: 12,
+        // The label's near edge sits on that gap, whatever its width.
+        align: Alignment(-normal.dx, -normal.dy),
       );
     }
-    final center = Offset(
-      points.values.map((p) => p.dx).reduce((a, b) => a + b) / points.length,
-      points.values.map((p) => p.dy).reduce((a, b) => a + b) / points.length,
-    );
     for (final entry in points.entries) {
       final p = map(entry.value);
       canvas.drawCircle(p, 3.5, Paint()..color = colors.text);
-      // Put each name on the outside of the figure, away from its centre.
-      var away = entry.value - center;
-      away = away.distance < 1e-6 ? const Offset(1, 1) : away / away.distance;
+      // Put each name outside the figure, in the widest gap between the
+      // lines that meet at the point, so no line runs through the letter.
+      var away = map(entry.value) - screenCenter;
+      away = away.distance < 1e-6 ? const Offset(1, -1) : away / away.distance;
+      final spokes = [
+        for (final (a, b) in lines)
+          if (a == entry.key || b == entry.key)
+            map(points[a == entry.key ? b : a]!) - p,
+      ].where((s) => s.distance > 1e-6).map((s) => s / s.distance).toList();
+      var best = away, bestScore = -double.infinity;
+      for (var k = 0; k < 16; k++) {
+        final angle = k * math.pi / 8;
+        final dir = Offset(math.cos(angle), math.sin(angle));
+        final clearance = spokes.isEmpty
+            ? 1.0
+            : spokes
+                  .map((s) => 1 - (s.dx * dir.dx + s.dy * dir.dy))
+                  .reduce(math.min);
+        final outward = dir.dx * away.dx + dir.dy * away.dy;
+        final score = math.min(clearance, 0.6) * 2 + outward;
+        if (score > bestScore) {
+          best = dir;
+          bestScore = score;
+        }
+      }
       _label(
         canvas,
         entry.key,
-        p + Offset(away.dx, -away.dy) * 14,
+        p + best * 14,
         color: colors.text,
         size: 13,
         weight: FontWeight.w700,
