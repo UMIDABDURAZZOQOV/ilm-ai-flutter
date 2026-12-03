@@ -1055,7 +1055,17 @@ class MathExpression {
     }
   }
 
-  static const _functions = {'sqrt', 'abs', 'sin', 'cos', 'tan'};
+  // ln: natural logarithm, lg: base 10, as Uzbek textbooks write them.
+  static const _functions = {
+    'sqrt',
+    'abs',
+    'sin',
+    'cos',
+    'tan',
+    'ln',
+    'lg',
+    'exp',
+  };
 
   static List<Object> _tokens(String s) {
     final out = <Object>[];
@@ -1082,6 +1092,10 @@ class MathExpression {
           _implicit(out);
           out.add(math.pi);
           i += 2;
+        } else if (c == 'e') {
+          _implicit(out);
+          out.add(math.e);
+          i++;
         } else {
           throw const FormatException('unknown name');
         }
@@ -1193,6 +1207,9 @@ class MathExpression {
           'abs' => a.abs(),
           'sin' => math.sin(a),
           'cos' => math.cos(a),
+          'ln' => a <= 0 ? double.nan : math.log(a),
+          'lg' => a <= 0 ? double.nan : math.log(a) / math.ln10,
+          'exp' => math.exp(a),
           _ => math.tan(a),
         });
       } else {

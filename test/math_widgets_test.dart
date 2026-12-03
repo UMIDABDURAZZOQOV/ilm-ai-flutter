@@ -265,6 +265,15 @@ void main() {
   group('MathExpression', () {
     double at(String e, double x) =>
         MathExpression.tryParse(e)!.evaluate({'x': x});
+    test('knows the grade 10 functions: ln, lg, exp and e', () {
+      expect(at('lg(x)', 1000), closeTo(3, 1e-9));
+      expect(at('ln(e^x)', 2), closeTo(2, 1e-9));
+      expect(at('exp(x)', 1), closeTo(2.718281828, 1e-6));
+      expect(at('2^x', 3), 8);
+      expect(at('ln(x)', -1).isNaN, isTrue);
+      expect(at('3sin(pi*x)', 0.5), closeTo(3, 1e-9));
+    });
+
     test('follows school precedence and implicit multiplication', () {
       expect(at('2*x + 1', 3), 7);
       expect(at('2x+1', 3), 7);
