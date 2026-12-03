@@ -83,6 +83,27 @@ String plainMath(String source) {
     r'\perp': '⊥',
     r'\%': '%',
     r'\,': ' ',
+    r'\theta': 'θ',
+    r'\varphi': 'φ',
+    r'\phi': 'φ',
+    r'\omega': 'ω',
+    r'\sigma': 'σ',
+    r'\lambda': 'λ',
+    r'\mu': 'μ',
+    r'\rho': 'ρ',
+    r'\varepsilon': 'ε',
+    r'\epsilon': 'ε',
+    r'\tau': 'τ',
+    r'\psi': 'ψ',
+    r'\delta': 'δ',
+    r'\Delta': 'Δ',
+    r'\cup': '∪',
+    r'\cap': '∩',
+    r'\in': '∈',
+    r'\varnothing': '∅',
+    r'\emptyset': '∅',
+    r'\to': '→',
+    r'\operatorname': '',
   };
   // Longest names first so \leq is not read as \le + q.
   final names = symbols.keys.toList()
@@ -94,13 +115,30 @@ String plainMath(String source) {
     RegExp(r'\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}'),
     (m) => '${m[1]}/${m[2]}',
   );
+  // \frac12 is TeX shorthand for \frac{1}{2}.
+  text = text.replaceAllMapped(
+    RegExp(r'\\[dt]?frac([0-9a-zA-Z])([0-9a-zA-Z])'),
+    (m) => '${m[1]}/${m[2]}',
+  );
   text = text.replaceAllMapped(
     RegExp(r'\\sqrt\{([^{}]*)\}'),
     (m) => '√${m[1]}',
   );
   text = text.replaceAll('^°', '°').replaceAll('^{°}', '°');
-  text = text.replaceAllMapped(RegExp(r'\^\{?2\}?'), (_) => '²');
-  text = text.replaceAllMapped(RegExp(r'\^\{?3\}?'), (_) => '³');
+  // Digit powers and indices as small figures: x², 2⁻¹, x₀, a₁₂.
+  const up = '⁰¹²³⁴⁵⁶⁷⁸⁹', down = '₀₁₂₃₄₅₆₇₈₉';
+  String small(String digits, String table) => digits
+      .split('')
+      .map((c) => c == '-' ? (table == up ? '⁻' : '₋') : table[int.parse(c)])
+      .join();
+  text = text.replaceAllMapped(
+    RegExp(r'\^\{(-?[0-9]+)\}|\^(-?[0-9])'),
+    (m) => small(m[1] ?? m[2]!, up),
+  );
+  text = text.replaceAllMapped(
+    RegExp(r'_\{([0-9]+)\}|_([0-9])'),
+    (m) => small(m[1] ?? m[2]!, down),
+  );
   text = text.replaceAllMapped(RegExp(r'([∠△]) +'), (m) => m[1]!);
   text = text.replaceAll(RegExp(r'\\(text|mathrm|mathbf)'), '');
   text = text.replaceAll(RegExp(r'[{}]'), '');

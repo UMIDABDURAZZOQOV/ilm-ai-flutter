@@ -215,6 +215,15 @@ void main() {
     expect(plainMath(r'$\frac{3}{4}$'), '3/4');
     expect(plainMath(r'$\angle ABC \le 90^\circ$'), '∠ABC ≤ 90°');
     expect(plainMath(r'$x^2 + \sqrt{9}$'), 'x² + √9');
+    // Grade 10 graph labels.
+    expect(plainMath(r'$(\frac12;1)$'), '(1/2;1)');
+    expect(plainMath(r'$(x_0;y_0)$'), '(x₀;y₀)');
+    expect(plainMath(r'$(0{,}5;0)$'), '(0,5;0)');
+    expect(plainMath(r'$2^{-1}$'), '2⁻¹');
+    expect(plainMath(r'$a_{12}$'), 'a₁₂');
+    expect(plainMath(r'$\operatorname{tg}\varphi$'), 'tgφ');
+    expect(plainMath(r'$x \in (-\infty; 2]$'), 'x ∈ (-∞; 2]');
+    expect(plainMath(r'$\log_2 x$'), 'log₂ x');
   });
 
   test('a backslash eaten by a JSON escape is put back', () {
