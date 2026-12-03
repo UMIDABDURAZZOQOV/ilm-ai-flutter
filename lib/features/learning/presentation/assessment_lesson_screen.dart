@@ -35,12 +35,38 @@ import '../../../core/utils/reviewed_text.dart';
 
 /// Shared branded lesson flow. Existing subject editors and server runtimes
 /// retain their specialised answer formats, source links and grading semantics.
-class AssessmentLessonScreen extends ConsumerWidget {
+class AssessmentLessonScreen extends ConsumerStatefulWidget {
   const AssessmentLessonScreen({super.key, required this.lesson});
   final SkillTreeLesson lesson;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AssessmentLessonScreen> createState() =>
+      _AssessmentLessonScreenState();
+}
+
+class _AssessmentLessonScreenState
+    extends ConsumerState<AssessmentLessonScreen> {
+  int? _openedBy;
+  bool _leaving = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final lesson = widget.lesson;
     final uid = ref.watch(currentUserIdProvider);
+    _openedBy ??= uid;
+    if (uid != null && _openedBy != null && uid != _openedBy) {
+      // Signing in from inside a lesson moved the device to another account
+      // (one that already had progress, so the guest's was not merged). The
+      // lesson belongs to the account that opened it and may be locked for
+      // the new one: go back to the path instead of failing with 403.
+      if (!_leaving) {
+        _leaving = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) Navigator.of(context).maybePop();
+        });
+      }
+      return const Scaffold(body: SizedBox.shrink());
+    }
     if (uid == null) {
       return const Scaffold(
         body: Center(child: Text('Akkauntingizga kiring.')),

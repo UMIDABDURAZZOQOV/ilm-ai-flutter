@@ -264,6 +264,69 @@ void main() {
 
   // Review tool: MATH_LESSON_SHOTS=<dir> writes screenshots of a math lesson.
   final out = Platform.environment['MATH_LESSON_SHOTS'];
+  testWidgets('signing in to another account mid-lesson returns to the path', (
+    tester,
+  ) async {
+    // Seen on a phone: a guest opened "AI tushuntirish", signed in to a
+    // Google account that already had progress, and the lesson then reopened
+    // for that account, where it was locked (403 "Bu amal hozir mavjud emas").
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.7;
+    addTearDown(tester.view.reset);
+    const key = 'math-5-p1-01-r1';
+    final data = lesson(key);
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await PrefsService.create();
+    final account = StateProvider<int>((ref) => 900777);
+    final container = ProviderContainer(
+      overrides: [
+        prefsServiceProvider.overrideWithValue(prefs),
+        currentUserIdProvider.overrideWith((ref) => ref.watch(account)),
+        dioProvider.overrideWithValue(server(data)),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          theme: buildAppTheme(lightColors),
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: Center(
+                child: TextButton(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => MediaQuery(
+                        data: MediaQuery.of(
+                          context,
+                        ).copyWith(disableAnimations: true),
+                        child: AssessmentLessonScreen(
+                          lesson: descriptor(
+                            key,
+                            (data['attempt'] as Map)['title'] as String,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AssessmentLessonScreen), findsOneWidget);
+    container.read(account.notifier).state = 123456; // another account
+    await tester.pumpAndSettle();
+    expect(find.byType(AssessmentLessonScreen), findsNothing);
+    expect(find.text('open'), findsOneWidget);
+  });
+
   testWidgets('write math lesson screenshots for review', (tester) async {
     await loadReviewFonts();
     await loadKatexFonts();
