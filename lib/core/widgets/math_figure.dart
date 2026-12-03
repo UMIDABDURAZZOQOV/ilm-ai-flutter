@@ -1065,6 +1065,9 @@ class MathExpression {
     'ln',
     'lg',
     'exp',
+    'arcsin',
+    'arccos',
+    'arctan',
   };
 
   static List<Object> _tokens(String s) {
@@ -1210,6 +1213,9 @@ class MathExpression {
           'ln' => a <= 0 ? double.nan : math.log(a),
           'lg' => a <= 0 ? double.nan : math.log(a) / math.ln10,
           'exp' => math.exp(a),
+          'arcsin' => a.abs() > 1 ? double.nan : math.asin(a),
+          'arccos' => a.abs() > 1 ? double.nan : math.acos(a),
+          'arctan' => math.atan(a),
           _ => math.tan(a),
         });
       } else {

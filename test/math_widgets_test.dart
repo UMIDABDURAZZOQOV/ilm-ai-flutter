@@ -272,6 +272,10 @@ void main() {
       expect(at('2^x', 3), 8);
       expect(at('ln(x)', -1).isNaN, isTrue);
       expect(at('3sin(pi*x)', 0.5), closeTo(3, 1e-9));
+      expect(at('arcsin(x)', 1), closeTo(1.5707963, 1e-6));
+      expect(at('arccos(x)', 0), closeTo(1.5707963, 1e-6));
+      expect(at('pi/2 - arctan(x)', 0), closeTo(1.5707963, 1e-6));
+      expect(at('arcsin(x)', 2).isNaN, isTrue);
     });
 
     test('follows school precedence and implicit multiplication', () {
