@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import 'math_text.dart';
+import 'textbook_picture.dart';
 
 /// Draws a Matematika lesson figure from its JSON spec.
 ///
@@ -27,6 +28,7 @@ class MathFigure extends StatelessWidget {
     'graph',
     'geometry',
     'cubes',
+    'image',
   };
 
   @override
@@ -46,6 +48,7 @@ class MathFigure extends StatelessWidget {
       'cubes' => _canvas(_CubesPainter(spec, colors), math.min(maxHeight, 220)),
       'place_value' => _PlaceValue(spec: spec, colors: colors),
       'table' => _MathTable(spec: spec, colors: colors),
+      'image' => TextbookPicture(spec: spec, maxHeight: 380),
       _ => const SizedBox.shrink(),
     };
     if (!kinds.contains(kind)) return body;

@@ -112,6 +112,14 @@ class _AssessmentSessionState extends ConsumerState<_AssessmentSession>
   String get _subject => widget.lesson.assessmentSubject!;
   int get _grade => widget.lesson.grade!;
   String get _language => ref.read(languageProvider);
+
+  /// A card's or question's figures: one `figure`, then any `figures` (a
+  /// topic shows every picture its textbook page has, so there can be several).
+  List<Map<String, dynamic>> _figuresOf(Map item) => [
+    if (item['figure'] is Map) Map<String, dynamic>.from(item['figure'] as Map),
+    for (final figure in (item['figures'] as List? ?? const []))
+      if (figure is Map) Map<String, dynamic>.from(figure),
+  ];
   String _t(String uz, String ru, String en) => str3(_language, uz, ru, en);
   AssessmentRepository get _repo =>
       ref.read(assessmentRepositoryProvider(_subject));
@@ -693,8 +701,8 @@ class _AssessmentSessionState extends ConsumerState<_AssessmentSession>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (item['figure'] is Map) ...[
-                MathFigure(Map<String, dynamic>.from(item['figure'] as Map)),
+              for (final figure in _figuresOf(item)) ...[
+                MathFigure(figure),
                 const SizedBox(height: 12),
               ],
               for (final (i, step) in jsonRows(item['steps'] ?? []).indexed)
@@ -807,9 +815,9 @@ class _AssessmentSessionState extends ConsumerState<_AssessmentSession>
             ),
           ),
         ),
-        if (_question['figure'] is Map) ...[
+        for (final figure in _figuresOf(_question)) ...[
           const SizedBox(height: 16),
-          MathFigure(Map<String, dynamic>.from(_question['figure'] as Map)),
+          MathFigure(figure),
         ],
         const SizedBox(height: 20),
         _answerEditor(
